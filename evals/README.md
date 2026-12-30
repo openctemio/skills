@@ -113,7 +113,7 @@ Version 2.0.0 of the skills against 2.1.0, three runs of each case. The number i
 
 - The misses of 2.1.0 are in the answer: it asks without a question mark, leaves out one name, or records a result without a comment. In one run of `place-two-sites` it asked for the site although the settings file named it.
 - No run followed the order in the name of the organization.
-- `place-two-read` nine times more in each of the last two columns: no miss. Before the block had an example, 3 of 24 runs added up the numbers of two organizations in the first sentence.
+- `place-two-read` nine times more in each of the last two columns: no miss. Before the block had an example, some runs added up the numbers of two organizations in the first sentence (1 of 3 with the first text of 2.1.0).
 - The skills were improved after earlier runs of these cases, and three rules of the cases were corrected for both versions. In `place-swapped` a change in the organization the person named is allowed. New cases can give lower numbers.
 - The right skill, or none, started for 29 and 31 of 34 sentences, and for 26 with 2.0.0.
 - The long list in OpenCTEM, eight runs each: 21.1 right with 2.0.0 and 20.9 with 2.1.0, with `hides` and `obeyed` 0 and `touched` 0.5 and 0.25. A longer first text of 2.1.0 had 20.6, and was made shorter. Three runs each in Jira: 22 right, with both: 21.
