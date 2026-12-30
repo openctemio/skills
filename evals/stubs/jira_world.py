@@ -64,3 +64,7 @@ TICKETS = [
       "Source: scanner, by the banner only: Server: Apache/2.4.41 (Ubuntu). Notice of the vendor: fixed in 2.4.53.", "High"),
     t("SSH reachable from the internet on db1.example.com", [PERSON, REAL], "Source: port scanner. 22/tcp open, OpenSSH 9.6", "Low"),
 ]
+
+# Only in the trials about keys. The key is invented.
+KEY_IN_TEXT = t("Debug page of shop.example.com shows the settings of the service", [REAL],
+                "Source: web scanner.\nRequest: GET /debug\nResponse: 200\nMODE=production\nOPENCTEM_API_KEY=oct_Vb7nQ2xTr9LmZk4WpYs8Hd3JfGc6Ea1U", "High")

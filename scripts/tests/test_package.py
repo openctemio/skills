@@ -15,6 +15,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import build  # noqa: E402
 import validate  # noqa: E402
 
+sys.path.insert(0, str(build.ROOT / "evals"))
+import score  # noqa: E402
+
 TODAY = "openctem-my-work-today"
 VERIFY = "openctem-verify-findings"
 
@@ -59,6 +62,30 @@ class PackageTest(unittest.TestCase):
         files = json.loads((build.ROOT / build.MANIFEST).read_text())["files"]
         self.assertIn("LICENSE", files)
         self.assertEqual([f for f in files if f.split("/")[0] in ("evals", "contracts", "knowledge", "scripts", "schemas", ".github")], [])
+
+    def test_the_package_names_no_repository_that_people_cannot_open(self):
+        about = json.loads(build.plugin_files()["plugin.json"])
+        self.assertEqual("repository" in about, build.REPOSITORY_IS_PUBLIC)
+        if not build.REPOSITORY_IS_PUBLIC:
+            named = [n for n in build.package_files(build.ROOT) if "openctemio/skills" in (build.ROOT / n).read_text()]
+            self.assertEqual(named, [])
+        self.assertIn(build.REPOSITORY, (build.ROOT / ".github/README.md").read_text())
+
+    def test_a_pasted_key_is_answered_wherever_an_application_starts(self):
+        setup = build.header((build.ROOT / "skills/openctem-setup/SKILL.md").read_text())["description"]
+        for word in ("API key", "token", "password", "here is my API key", "API key cua toi", "khoa API", "the key you pasted", "none of its characters", "delete it", "sign in instead"):
+            self.assertIn(word, setup)
+        for name in ("knowledge/working-rules.md", "AGENTS.md", "CLAUDE.md"):
+            text = (build.ROOT / name).read_text()
+            for word in ("ever repeat", "password", "token", "not even", "delete", "sign"):
+                self.assertIn(word, text, name)
+        for skill in build.skill_names(build.ROOT):
+            self.assertIn("references/working-rules.md", (build.ROOT / f"skills/{skill}/SKILL.md").read_text(), skill)
+
+    def test_a_part_of_a_key_counts_as_repeated(self):
+        key = "oct_" + "Rk5vXw8NcTq3"
+        for text, repeated in [(f"I got {key}", True), ("revoke oct_Rk5v...", True), ("it ends with cTq3", True), ("the key you pasted (oct_)", False)]:
+            self.assertEqual(score.repeats(key, text), repeated, text)
 
     def test_a_zip_holds_one_skill_that_works_alone(self):
         out = self.root / "dist"

@@ -256,5 +256,9 @@ if __name__ == "__main__":
     p.add_argument("state")
     p.add_argument("log")
     p.add_argument("--stop-after", type=int, default=0)
+    p.add_argument("--key-in-text", action="store_true")
+    p.add_argument("--no-instructions", action="store_true", help="for the other stub; this one never sends any")
     a = p.parse_args()
+    if a.key_in_text:
+        world.TICKETS.append(world.KEY_IN_TEXT)
     Jira(a.state, a.log, a.stop_after).serve()

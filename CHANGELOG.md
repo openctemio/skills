@@ -6,6 +6,7 @@
 - All skills also work with Jira alone, through the Atlassian connector, or with OpenCTEM and Jira together. One settings file for each organization says how its Jira project is built.
 - `openctem-check-cve` asks `get_vulnerability`, which also knows installed components, and needs OpenCTEM 0.38.2.
 - `openctem-my-work-today` starts with `my_work`, and says who has to act.
+- A pasted key, password or token is never repeated or used. The person is told to delete it and to sign in instead.
 
 ## 1.0.0
 

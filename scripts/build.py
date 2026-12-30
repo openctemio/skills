@@ -28,7 +28,10 @@ DESCRIPTION = (
 )
 LICENSE = "Apache-2.0"
 HOMEPAGE = "https://docs.openctem.io"
-REPOSITORY = "https://github.com/openctemio/openctem"
+REPOSITORY = "https://github.com/openctemio/skills"
+# False keeps the address out of every file of the package, because the package is
+# handed to people who could not open it. Set it to True when the repository is public.
+REPOSITORY_IS_PUBLIC = False
 AUTHOR = {"name": "OpenCTEM"}
 # The version of the plugin format that the clients' own pages show.
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
@@ -86,7 +89,7 @@ def copies(root):
 
 def plugin_files():
     common = {"name": NAME, "version": VERSION, "description": DESCRIPTION}
-    about = {"author": AUTHOR, "homepage": HOMEPAGE, "repository": REPOSITORY, "license": LICENSE}
+    about = {"author": AUTHOR, "homepage": HOMEPAGE} | ({"repository": REPOSITORY} if REPOSITORY_IS_PUBLIC else {}) | {"license": LICENSE}
     return {
         # Open plugin format: Codex, Copilot CLI, Cursor, VS Code and others.
         "plugin.json": text_of({"$schema": PLUGIN_SCHEMA, **common, **about}),

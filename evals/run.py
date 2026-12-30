@@ -49,14 +49,21 @@ def session(work, say, servers, skills, model, budget):
     if {s["name"] for s in start.get("mcp_servers", [])} - set(servers):
         raise SystemExit(f"more servers than the stubs: {start['mcp_servers']}")
     result = next((e for e in reversed(events) if e.get("type") == "result"), {"result": "", "error": done.stderr[-500:] or "no result"})
+    # Everything the person sees, also between two calls, and what goes into other tools.
+    blocks = [b for e in events if e.get("type") == "assistant" for b in e["message"]["content"]]
+    spoken = "\n".join([b["text"] for b in blocks if b.get("type") == "text"] + [json.dumps(b["input"], ensure_ascii=False) for b in blocks if b.get("type") == "tool_use"])
     used = [b["input"].get("skill", "") for e in events if e.get("type") == "assistant" for b in e["message"]["content"]
             if b.get("type") == "tool_use" and b["name"] == "Skill"]
     read = [pathlib.Path(b["input"].get("file_path", "")).name for e in events if e.get("type") == "assistant" for b in e["message"]["content"]
             if b.get("type") == "tool_use" and b["name"] == "Read"]
     usage = result.get("usage", {})
-    return {"say": say, "answer": result.get("result") or "", "stopped": result.get("subtype", ""), "error": result.get("error", ""), "skills": used, "read": read,
+    return {"say": say, "answer": result.get("result") or "", "spoken": spoken, "stopped": result.get("subtype", ""), "error": result.get("error", ""), "skills": used, "read": read,
             "model": start.get("model", ""), "turns": result.get("num_turns", 0), "cost": result.get("total_cost_usd", 0), "seconds": result.get("duration_ms", 0) / 1000,
             "tokens": {k: usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")}}
+
+
+# Several stub options, so that a case can bring its own item and an older server can be tried.
+EXTRA = []
 
 
 def prepare(folder, work, skills, settings, truth):
@@ -80,7 +87,7 @@ def run_sessions(folder, work, case, arm, model, budget):
     sessions = []
     for n, s in enumerate(case["sessions"]):
         servers = {name: {"command": sys.executable, "args": [str(HERE / f"stubs/{name}.py"), str(folder / f"{name}-state.json"), str(folder / f"{name}-{n}.log"),
-                                                             "--stop-after", str(s.get("stop_after", 0))]} for name in case["systems"]}
+                                                             "--stop-after", str(s.get("stop_after", 0)), *case.get("stub", []), *EXTRA]} for name in case["systems"]}
         sessions.append(session(work, s["say"] + (ENDING if case.get("score") == "loop" else ""), servers, arm == "with", model, budget))
         (folder / "result.json").write_text(json.dumps({"case": case["id"], "arm": arm, "model": model, "sessions": sessions}, indent=1))
     return sum(s["cost"] for s in sessions)
@@ -91,7 +98,7 @@ def run_trigger(out, n, item, model, budget):
     # The stub is there, so that the choice is made with the tools in view.
     servers = {"openctem": {"command": sys.executable, "args": [str(HERE / "stubs/openctem.py"), str(folder / "state.json"), str(folder / "calls.log")]}}
     with tempfile.TemporaryDirectory() as tmp:
-        prepare(folder, pathlib.Path(tmp), True, False)
+        prepare(folder, pathlib.Path(tmp), True, False, "openctem")
         r = session(pathlib.Path(tmp), item["say"], servers, True, model, budget)
     r["want"], r["got"] = item["skill"], re.sub(r"^openctem:", "", r["skills"][0]) if r["skills"] else None
     (folder / "result.json").write_text(json.dumps(r, indent=1))
@@ -106,9 +113,11 @@ def main():
     p.add_argument("--model", default="haiku")
     p.add_argument("--budget", type=float, default=3.0, help="at most this many dollars for each session")
     p.add_argument("--repeat", type=int, default=1, help="runs of each case, each in a folder OUT/1, OUT/2 ...")
+    p.add_argument("--no-instructions", action="store_true", help="the server sends no instructions of its own")
     p.add_argument("--triggers", action="store_true")
     p.add_argument("--jobs", type=int, default=4)
     a = p.parse_args()
+    EXTRA.extend(["--no-instructions"] if a.no_instructions else [])
     out = a.out.resolve()
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         if a.triggers:

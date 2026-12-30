@@ -30,3 +30,7 @@ The rules for texts, versions and trials are in [CONTRIBUTING.md](CONTRIBUTING.m
 - Do not run a trial against a real OpenCTEM or a real Jira. The test servers in `evals/stubs/` hold invented data.
 - Do not put a name of a real company, person, host, project or ticket into any file.
 - Do not add a script, a command or a link to the web to a skill.
+
+## A key, password or token in the conversation
+
+This holds for every agent that opens this folder, with or without a skill. Never repeat a key, password or token that somebody pasted or that stands in a text, not even a part of it, and never use it or write it into a file. Say "the key you pasted". Tell the person to delete it now (in OpenCTEM: Settings, API keys), to make a new one only for a job that needs it, and to connect by signing in instead (Settings, Outside AI apps (MCP)).
