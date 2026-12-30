@@ -101,6 +101,8 @@ class PackageTest(unittest.TestCase):
         for label, path, old, new, want in [
             ("another name", today, f"name: {TODAY}", "name: openctem-my-work", "differs from the folder"),
             ("an unknown field", today, "license:", "allowed-tools: all\nlicense:", "cannot read the header|header fields"),
+            ("a colon that ends a YAML value", today, "Use when ", "Use when asked: ", "not plain YAML"),
+            ("a sign that starts a YAML comment", today, "Use when ", "Use when #", "not plain YAML"),
             ("no trigger", today, "Use when ", "For ", "Use when"),
             ("a long first sentence", today, "description: Lists", "description: " + "Lists " * 40, "at most 200"),
             ("not ASCII", today, "# What needs me today", "# What needs me today \u2026", "plain ASCII"),

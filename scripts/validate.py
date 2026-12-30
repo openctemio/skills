@@ -16,6 +16,8 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build  # noqa: E402
 
+# A strict reader of YAML refuses these in a value without quotes, and the whole skill with it.
+NOT_PLAIN = re.compile(r"""^ *[a-z-]+: (?!").*?(?:: | #|:$)|^ *[a-z-]+: [-?:,\[\]{}#&*!|>'%@`]""")
 NAME = re.compile(r"^openctem(-[a-z0-9]+)+$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 PLACEHOLDER = re.compile(r"\$[0-9A-Z{]|\{\{|!`")
@@ -132,6 +134,9 @@ def check_format(name, files):
     unknown = {k for k in h if k not in FIELDS and not k.startswith("metadata.")}
     if unknown:
         out.append(f"header fields {sorted(unknown)}")
+    for line in files["SKILL.md"].split("\n---", 1)[0].split("\n"):
+        if NOT_PLAIN.search(line):
+            out.append(f"{line.split(':')[0].strip()} is not plain YAML: without quotes it holds no ': ' and no ' #'")
     if h.get("name") != name:
         out.append("the name differs from the folder")
     if not NAME.match(name) or len(name) > 64 or "claude" in name or "anthropic" in name:

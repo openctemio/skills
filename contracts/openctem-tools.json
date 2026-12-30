@@ -961,7 +961,7 @@
      },
      "filter": {
       "type": "string",
-      "description": "the search box syntax, ANDed with the other params: field=value, field:a,b (any of), -field:value (not), field>=value, field<7d (age), field=pre* (pattern), quoted phrases, OR and (...), e.g. severity>=high kev=true -status:accepted"
+      "description": "the search box syntax, ANDed with the other params: field=value, field:a,b (any of), -field:value (not), field\u003e=value, field\u003c7d (age), field=pre* (pattern), quoted phrases, OR and (...), e.g. severity\u003e=high kev=true -status:accepted"
      },
      "severity": {
       "type": "string",
@@ -1576,7 +1576,7 @@
     "properties": {
      "filter": {
       "type": "string",
-      "description": "the search box syntax, ANDed with the other params: field=value, field:a,b (any of), -field:value (not), field>=value, field<7d (age), field=pre* (pattern), quoted phrases, OR and (...), e.g. type=subdomain domain=example.com last_seen<7d"
+      "description": "the search box syntax, ANDed with the other params: field=value, field:a,b (any of), -field:value (not), field\u003e=value, field\u003c7d (age), field=pre* (pattern), quoted phrases, OR and (...), e.g. type=subdomain domain=example.com last_seen\u003c7d"
      },
      "query": {
       "type": "string",
