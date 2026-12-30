@@ -1,0 +1,12 @@
+# Changelog
+
+## 2.0.0
+
+- The skills now finish work instead of answering one question. New: `openctem-verify-findings`, `openctem-fix-findings`, `openctem-check-assets`, `openctem-write-findings`, `openctem-weekly-report` and `openctem-setup`.
+- All skills also work with Jira alone, through the Atlassian connector, or with OpenCTEM and Jira together. One settings file for each organization says how its Jira project is built.
+- `openctem-check-cve` asks `get_vulnerability`, which also knows installed components, and needs OpenCTEM 0.38.2.
+- `openctem-my-work-today` starts with `my_work`, and says who has to act.
+
+## 1.0.0
+
+- First version, inside OpenCTEM: `openctem-my-work-today` and `openctem-check-cve`.

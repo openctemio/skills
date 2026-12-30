@@ -1,0 +1,105 @@
+"""Tests of build.py and validate.py. Run: python3 -m unittest discover -s scripts/tests
+
+The checks are proven on deliberate mistakes: a check that finds nothing in a
+broken package is worth nothing.
+"""
+import json
+import pathlib
+import shutil
+import sys
+import tempfile
+import unittest
+import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import build  # noqa: E402
+import validate  # noqa: E402
+
+TODAY = "openctem-my-work-today"
+VERIFY = "openctem-verify-findings"
+
+
+class PackageTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name) / "package"
+        shutil.copytree(build.ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "eval-out", "dist"))
+
+    def change(self, path, old, new):
+        file = self.root / path
+        text = file.read_text()
+        self.assertIn(old, text)
+        file.write_text(text.replace(old, new, 1))
+
+    def test_the_committed_package_has_no_problem(self):
+        self.assertEqual(validate.problems(build.ROOT), [])
+
+    def test_a_shared_text_changed_in_one_skill_is_out_of_date(self):
+        copy = f"skills/{VERIFY}/references/working-rules.md"
+        (self.root / copy).write_text("other rules\n")
+        self.assertIn(copy, build.stale(self.root))
+
+    def test_a_shared_text_changed_at_its_source_makes_every_copy_out_of_date(self):
+        with (self.root / "knowledge/working-rules.md").open("a") as f:
+            f.write("One more rule.\n")
+        copies = [f for f in build.stale(self.root) if f.endswith("working-rules.md")]
+        self.assertEqual(len(copies), len(build.skill_names(self.root)))
+
+    def test_a_changed_skill_makes_the_manifest_out_of_date(self):
+        with (self.root / f"skills/{TODAY}/SKILL.md").open("a") as f:
+            f.write("more\n")
+        self.assertEqual(build.stale(self.root), [build.MANIFEST])
+
+    def test_every_package_file_says_the_same_version(self):
+        for name in ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json", build.MANIFEST):
+            self.assertEqual(json.loads((build.ROOT / name).read_text())["version"], build.VERSION, name)
+
+    def test_the_manifest_lists_the_package_and_not_the_workshop(self):
+        files = json.loads((build.ROOT / build.MANIFEST).read_text())["files"]
+        self.assertIn("LICENSE", files)
+        self.assertEqual([f for f in files if f.split("/")[0] in ("evals", "contracts", "knowledge", "scripts", "schemas", ".github")], [])
+
+    def test_a_zip_holds_one_skill_that_works_alone(self):
+        out = self.root / "dist"
+        build.zips(self.root, out)
+        with zipfile.ZipFile(out / f"{VERIFY}.zip") as z:
+            names = z.namelist()
+        self.assertTrue(all(n.startswith(VERIFY + "/") for n in names))
+        self.assertIn(f"{VERIFY}/SKILL.md", names)
+        self.assertIn(f"{VERIFY}/references/working-rules.md", names)
+
+    def test_each_mistake_is_found(self):
+        today, verify = f"skills/{TODAY}/SKILL.md", f"skills/{VERIFY}/SKILL.md"
+        for label, path, old, new, want in [
+            ("another name", today, f"name: {TODAY}", "name: openctem-my-work", "differs from the folder"),
+            ("an unknown field", today, "license:", "allowed-tools: all\nlicense:", "cannot read the header|header fields"),
+            ("no trigger", today, "Use when ", "For ", "Use when"),
+            ("a long first sentence", today, "description: Lists", "description: " + "Lists " * 40, "at most 200"),
+            ("not ASCII", today, "# What needs me today", "# What needs me today \u2026", "plain ASCII"),
+            ("a placeholder", today, "# What needs me today", "# What $1 needs", "placeholder"),
+            ("a command", today, "```json", "```bash", "nothing to run"),
+            ("a link out", today, "(references/answer-example.md)", "(../../README.md)", "does not name a file"),
+            ("a tool that is none", today, '{"tool": "my_work"', '{"tool": "my_tasks"', "no tool my_tasks"),
+            ("an unknown argument", today, '"assignee": "me"', '"owner": "me"', "unknown argument owner"),
+            ("a refused value", today, '"limit": 25', '"limit": "all"', "is not integer"),
+            ("a field that is none", today, "`next_action`", "`next_step`", "`next_step` is no tool"),
+            ("a tool left out of the header", today, 'openctem-tools: "list_findings ', 'openctem-tools: "', "openctem-tools does not"),
+            ("a change that is not declared", verify, 'openctem-changes: "add_finding_comment ', 'openctem-changes: "', "the contract disagree"),
+            ("an unknown Jira tool", f"skills/{VERIFY}/references/jira.md", "`jira-tools.md`", "`writeJiraComment`", "not in contracts/jira-tools.json"),
+            ("an unknown setting", "schemas/ctem-config.example.json", '"site"', '"web"', "ctem-config.example.json"),
+            ("a key in the README", "README.md", "\n## Install\n", "\n## Install\n\nBearer x\n", "holds 'Bearer'"),
+        ]:
+            with self.subTest(label):
+                before = (self.root / path).read_text()
+                self.change(path, old, new)
+                self.assertRegex("\n".join(validate.problems(self.root)), want)
+                (self.root / path).write_text(before)
+
+    def test_a_file_nobody_links_is_found(self):
+        (self.root / f"skills/{TODAY}/references/extra.md").write_text("x\n")
+        self.assertRegex("\n".join(validate.problems(self.root)), "nobody reads it")
+
+
+if __name__ == "__main__":
+    unittest.main()

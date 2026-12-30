@@ -1,0 +1,84 @@
+{
+  "$schema": "https://docs.openctem.io/schemas/ctem-config-1.json",
+  "version": 1,
+  "source_of_truth": "openctem",
+  "comment_language": null,
+  "jira": {
+    "site": "example.atlassian.net",
+    "project": "SEC",
+    "finding_types": [
+      "Finding"
+    ],
+    "exception_type": "Risk exception",
+    "scope_jql": null,
+    "statuses": {
+      "to_check": [
+        "New"
+      ],
+      "confirmed": [
+        "Confirmed"
+      ],
+      "in_progress": [
+        "Fixing"
+      ],
+      "fix_reported": [
+        "Fix reported"
+      ],
+      "waiting_for_decision": [
+        "Waiting for approval"
+      ],
+      "done": [
+        "Fixed",
+        "False positive",
+        "Risk accepted"
+      ]
+    },
+    "moves": {
+      "confirm": {
+        "to": "Confirmed",
+        "by": "agent"
+      },
+      "ask_false_positive": {
+        "to": "Waiting for approval",
+        "by": "agent"
+      },
+      "duplicate": null,
+      "start_work": {
+        "to": "Fixing",
+        "by": "agent"
+      },
+      "report_fix": {
+        "to": "Fix reported",
+        "by": "agent"
+      },
+      "fix_holds": {
+        "to": "Fixed",
+        "by": "person"
+      },
+      "fix_fails": {
+        "to": "Fixing",
+        "by": "person"
+      },
+      "ask_accepted_risk": null
+    },
+    "fields": {
+      "severity": null,
+      "asset": "customfield_10041",
+      "due": "duedate",
+      "cve": "customfield_10042",
+      "source": null,
+      "evidence": null,
+      "openctem_id": null
+    },
+    "labels": {
+      "checked": "ctem-checked"
+    },
+    "link_types": {
+      "duplicate": "Duplicate",
+      "exception": "Relates"
+    },
+    "who_may_close": "The security team",
+    "confirmed_by": "Security lead",
+    "confirmed_on": "2026-01-30"
+  }
+}

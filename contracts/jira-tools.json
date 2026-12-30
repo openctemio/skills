@@ -1,0 +1,20 @@
+{
+  "about": "Tools of the Atlassian MCP connector that the skills name, with the arguments they use. Written by hand from the descriptions the connector gives. 'v2' is the newer version of the connector, 'v1' the older one.",
+  "tools": [
+    {"name": "searchJiraIssuesUsingJql", "in": ["v1", "v2"], "arguments": ["cloudId", "jql", "fields", "maxResults", "nextPageToken", "searchResultMode", "view"]},
+    {"name": "getJiraIssue", "in": ["v1", "v2"], "arguments": ["cloudId", "issueIdOrKey", "fields", "view", "includeEditableFields"]},
+    {"name": "listJiraIssueComments", "in": ["v2"], "arguments": ["cloudId", "issueIdOrKey", "startAt", "maxResults", "orderBy"]},
+    {"name": "addOrEditJiraIssueComment", "in": ["v2"], "changes": true, "arguments": ["cloudId", "issueIdOrKey", "commentBody", "commentId", "contentFormat"]},
+    {"name": "addCommentToJiraIssue", "in": ["v1"], "changes": true, "arguments": ["cloudId", "issueIdOrKey", "commentBody"]},
+    {"name": "editJiraIssue", "in": ["v1", "v2"], "changes": true, "arguments": ["cloudId", "issueIdOrKey", "assignee", "fields"]},
+    {"name": "transitionJiraIssue", "in": ["v1", "v2"], "changes": true, "arguments": ["cloudId", "issueIdOrKey", "transition", "targetStatus", "fields"]},
+    {"name": "createJiraIssue", "in": ["v1", "v2"], "changes": true, "arguments": ["cloudId", "projectKey", "issueType", "summary", "description", "priority", "labels", "parent", "assignee", "fields"]},
+    {"name": "createIssueLink", "in": ["v1"], "changes": true, "arguments": ["cloudId", "type", "inwardIssue", "outwardIssue"]},
+    {"name": "getTransitionsForJiraIssue", "in": ["v1"], "arguments": ["cloudId", "issueIdOrKey"]},
+    {"name": "getJiraProjectIssueTypesMetadata", "in": ["v1"], "arguments": ["cloudId", "projectIdOrKey"]},
+    {"name": "discover", "in": ["v2"], "arguments": ["query"]},
+    {"name": "executeRead", "in": ["v2"], "arguments": ["name", "cloudId", "inputs"]},
+    {"name": "executeWrite", "in": ["v2"], "changes": true, "arguments": ["name", "cloudId", "inputs"]}
+  ],
+  "operations": ["listJiraIssueTransitions", "listJiraProjectIssueTypesMetadata"]
+}

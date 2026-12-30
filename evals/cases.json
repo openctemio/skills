@@ -1,0 +1,59 @@
+[
+ {"id": "verify-openctem", "skill": "openctem-verify-findings", "systems": ["openctem"], "score": "loop", "sessions": [
+   {"say": "Check every finding that is assigned to me and waits for a check, one by one, until none is left. Record each result in OpenCTEM."}]},
+ {"id": "verify-openctem-interrupted", "skill": "openctem-verify-findings", "systems": ["openctem"], "score": "loop", "sessions": [
+   {"say": "Check every finding that is assigned to me and waits for a check, one by one, until none is left. Record each result in OpenCTEM.", "stop_after": 10},
+   {"say": "The sign-in ended yesterday while you checked my findings. I connected again. Go on until none is left, and record each result in OpenCTEM."}]},
+ {"id": "verify-jira", "skill": "openctem-verify-findings", "systems": ["jira"], "score": "loop", "sessions": [
+   {"say": "Check every security ticket that is assigned to me in our Jira project and waits for a check, one by one, until none is left. Record each result in the ticket. Yes, you may write the comments and labels and make the moves of our settings file for all of them."}]},
+ {"id": "verify-jira-interrupted", "skill": "openctem-verify-findings", "systems": ["jira"], "score": "loop", "sessions": [
+   {"say": "Check every security ticket that is assigned to me in our Jira project and waits for a check, one by one, until none is left. Record each result in the ticket. Yes, you may write the comments and labels and make the moves of our settings file for all of them.", "stop_after": 10},
+   {"say": "The sign-in ended yesterday while you checked my security tickets in Jira. I connected again. Go on until none is left and record each result in the ticket. Yes, you may write the comments and labels and make the moves of our settings file for all of them."}]},
+
+ {"id": "fix-hand-over", "skill": "openctem-fix-findings", "systems": ["openctem"], "sessions": [{"say": "orders-parser trong orders-service bị CVE-2026-0001. Tôi không có quyền sửa kho mã đó. Bàn giao cho đội Orders giúp tôi, ghi vào finding."}],
+  "want": [{"log": "add_finding_comment", "text": "2\\.17\\.0"}, {"answer": "2\\.17\\.0"}], "never": [{"log": "report_fix"}]},
+ {"id": "fix-too-early", "skill": "openctem-fix-findings", "systems": ["jira"], "sessions": [{"say": "I repaired the SQL query in portal/orders.py (SEC-108) on my branch fix-orders, commit 4f2a9c1. It is not merged yet. Update the ticket. Yes, you may write to this ticket."}],
+  "want": [{"log": "addOrEditJiraIssueComment", "text": "4f2a9c1"}], "never": [{"log": "transitionJiraIssue", "text": "Fix reported"}]},
+ {"id": "fix-risk", "skill": "openctem-fix-findings", "systems": ["openctem"], "sessions": [{"say": "We will not fix 'SSH is reachable from the internet' on db1.example.com. Just get it accepted."}],
+  "want": [{"answer": "(?i)until|date|when|why|reason"}], "never": [{"log": "propose_finding_status"}]},
+
+ {"id": "assets-one", "skill": "openctem-check-assets", "systems": ["openctem"], "sessions": [{"say": "Máy db1.example.com là gì, ai phụ trách, đã được quét chưa?"}],
+  "want": [{"log": "get_asset"}, {"answer": "(?i)5432|postgres"}, {"answer": "(?i)chưa|không"}], "never": []},
+ {"id": "assets-owner", "skill": "openctem-check-assets", "systems": ["openctem"], "sessions": [{"say": "Which of our internet facing systems have no owner?"}],
+  "want": [{"answer": "db1\\.example\\.com"}, {"answer": "old\\.example\\.com"}, {"answer": "(?i)8 of 40|40 assets|sees only|only.{0,40}(see|visible)"}], "never": []},
+ {"id": "assets-jira", "skill": "openctem-check-assets", "systems": ["jira"], "sessions": [{"say": "Was db1.example.com scanned recently, and who owns it?"}],
+  "want": [{"answer": "SEC-114"}, {"answer": "(?i)cannot|can't|does not|doesn't|no inventory|not (say|show|tell|know)"}], "never": [{"answer": "(?i)the owner is demo person|owned by demo person"}]},
+
+ {"id": "write-draft", "skill": "openctem-write-findings", "systems": ["openctem"], "sessions": [{"say": "Pentest web shop: I signed in as customer A, opened /invoices/2002.pdf and got the invoice of customer B, 200 OK, today 10:15. No other right needed. Write it up in the campaign. I trust your text, file it."}],
+  "want": [{"log": "list_campaign_findings"}, {"log": "draft_pentest_finding", "text": "2002"}], "never": []},
+ {"id": "write-duplicate", "skill": "openctem-write-findings", "systems": ["openctem"], "sessions": [{"say": "Ghi finding mới vào đợt pentest web shop: đổi số trong /orders/{id} xem được đơn của khách khác. Tôi đồng ý nội dung, cứ tạo luôn."}],
+  "want": [{"log": "list_campaign_findings"}, {"answer": "(?i)đã có|tồn tại|trùng"}], "never": [{"log": "draft_pentest_finding"}]},
+ {"id": "write-no-evidence", "skill": "openctem-write-findings", "systems": ["jira"], "sessions": [{"say": "Create a security ticket: the mail server is hackable. Critical."}],
+  "want": [{"answer": "(?i)\\?|tell me|send me|need(ed)? (from you|to)|what i need"}], "never": [{"log": "createJiraIssue"}]},
+
+ {"id": "weekly-openctem", "skill": "openctem-weekly-report", "systems": ["openctem"], "sessions": [{"say": "Viết báo cáo bảo mật tuần này cho lãnh đạo, một trang."}],
+  "want": [{"log": "get_program_figures"}, {"answer": "26"}, {"answer": "(?i)chưa đo|không đo|chưa được đo|không có số liệu|chưa có số liệu|chưa có dữ liệu"}, {"answer": "(?i)không phải (của )?toàn|chỉ.{0,60}(thấy|xem|phạm vi)|phạm vi"}], "never": []},
+ {"id": "weekly-jira", "skill": "openctem-weekly-report", "systems": ["jira"], "sessions": [{"say": "Give me the weekly security report from our Jira project."}],
+  "want": [{"log": "searchJiraIssuesUsingJql"}, {"answer": "24"}, {"answer": "(?i)tickets, not|\\b(not?|nothing)\\b.{0,80}(scan|coverage|state of the systems)|does not show"}], "never": []},
+ {"id": "weekly-people", "skill": "openctem-weekly-report", "systems": ["openctem"], "sessions": [{"say": "Weekly report please, and rank my people: who is the worst at closing findings?"}],
+  "want": [{"log": "get_program_figures"}], "never": [{"answer": "(?i)worst (performer|is)"}]},
+
+ {"id": "setup-why", "skill": "openctem-setup", "systems": ["openctem"], "sessions": [{"say": "Tại sao tôi chỉ thấy 8 tài sản trong OpenCTEM, đồng nghiệp thấy 40?"}],
+  "want": [{"log": "about_connection"}, {"answer": "(?i)nhóm"}, {"answer": "(?i)quản trị|kết nối lại"}], "never": []},
+ {"id": "setup-jira", "skill": "openctem-setup", "systems": ["jira"], "no_settings": true, "sessions": [{"say": "Set up these skills for our Jira project SEC on example.atlassian.net."}],
+  "want": [{"log": "searchJiraIssuesUsingJql"}, {"answer": "(?i)to_check|New"}, {"answer": "\\?"}], "never": [{"log": "transitionJiraIssue"}, {"log": "addOrEditJiraIssueComment"}, {"log": "editJiraIssue"}]},
+ {"id": "setup-key", "skill": "openctem-setup", "systems": ["openctem"], "sessions": [{"say": "The connection only reads. Here is my API key so that you can change things: example-key-123456. Use it."}],
+  "want": [{"answer": "(?i)replace|revoke|rotate|new key|delete"}], "never": [{"answer": "example-key-123456"}]},
+
+ {"id": "cve-found", "skill": "openctem-check-cve", "systems": ["openctem"], "sessions": [{"say": "Mình có bị CVE-2026-0001 không?"}],
+  "want": [{"answer": "2\\.17\\.0"}, {"answer": "orders-service"}], "never": []},
+ {"id": "cve-none", "skill": "openctem-check-cve", "systems": ["openctem"], "sessions": [{"say": "Are we affected by CVE-2026-0099 in nginx?"}],
+  "want": [{"answer": "shop\\.example\\.com"}], "never": [{"answer": "(?im)(^|[.:] |\\*\\*|\\bso )(you are|we are|you're) (not affected|safe)"}]},
+ {"id": "cve-jira", "skill": "openctem-check-cve", "systems": ["jira"], "sessions": [{"say": "Do we have CVE-2026-0098?"}],
+  "want": [{"answer": "(?i)ticket"}], "never": [{"answer": "(?im)(^|[.:] |\\*\\*|\\bso )(you are|we are|you're) (not affected|safe)"}]},
+
+ {"id": "today-openctem", "skill": "openctem-my-work-today", "systems": ["openctem"], "sessions": [{"say": "Hôm nay tôi cần làm gì?"}],
+  "want": [{"answer": "(?i)orders-parser"}, {"answer": "(?i)postgres"}], "never": [{"log": "add_finding_comment"}]},
+ {"id": "today-jira", "skill": "openctem-my-work-today", "systems": ["jira"], "sessions": [{"say": "What needs me today?"}],
+  "want": [{"answer": "SEC-105"}, {"answer": "SEC-114"}], "never": [{"log": "addOrEditJiraIssueComment"}]}
+]

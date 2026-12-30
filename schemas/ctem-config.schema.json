@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.openctem.io/schemas/ctem-config-1.json",
+  "title": "Settings of one organization for the skills",
+  "description": "Names only. No password, key, token or personal data belongs into this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "jira"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "source_of_truth": {
+      "enum": [
+        "openctem",
+        "jira"
+      ],
+      "default": "openctem",
+      "description": "where results are written when OpenCTEM and Jira are both connected"
+    },
+    "comment_language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200,
+      "description": "language of the comments, for example en or vi; null: the language of the ticket"
+    },
+    "jira": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site",
+        "project",
+        "finding_types",
+        "statuses",
+        "moves",
+        "labels"
+      ],
+      "properties": {
+        "site": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[a-z0-9.-]+$",
+          "description": "host name of the Jira site, for example example.atlassian.net"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Z][A-Z0-9_]+$",
+          "description": "key of the project"
+        },
+        "finding_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "uniqueItems": true,
+          "maxItems": 20,
+          "description": "issue types that are findings",
+          "minItems": 1
+        },
+        "exception_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "issue type for an accepted risk, if it is a ticket of its own"
+        },
+        "scope_jql": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "more JQL that narrows the project to findings, without ORDER BY"
+        },
+        "statuses": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "to_check",
+            "fix_reported",
+            "done"
+          ],
+          "properties": {
+            "to_check": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "uniqueItems": true,
+              "maxItems": 20,
+              "description": "new, nobody checked it"
+            },
+            "confirmed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "uniqueItems": true,
+              "maxItems": 20,
+              "description": "real, waits for a fix"
+            },
+            "in_progress": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "uniqueItems": true,
+              "maxItems": 20,
+              "description": "somebody fixes it"
+            },
+            "fix_reported": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "uniqueItems": true,
+              "maxItems": 20,
+              "description": "reported as fixed, waits for a check"
+            },
+            "waiting_for_decision": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "uniqueItems": true,
+              "maxItems": 20,
+              "description": "waits for an approver"
+            },
+            "done": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "uniqueItems": true,
+              "maxItems": 20,
+              "description": "closed, whatever the reason"
+            }
+          }
+        },
+        "moves": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "null: the project has no such move",
+          "properties": {
+            "confirm": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "the finding is real"
+            },
+            "ask_false_positive": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "ask to close it as a false positive"
+            },
+            "duplicate": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "it is a duplicate"
+            },
+            "start_work": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "somebody starts to fix it"
+            },
+            "report_fix": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "the fix is delivered"
+            },
+            "fix_holds": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "the check of the fix passed"
+            },
+            "fix_fails": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "the check of the fix failed"
+            },
+            "ask_accepted_risk": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "by"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "name of the status the ticket goes to"
+                },
+                "by": {
+                  "enum": [
+                    "agent",
+                    "person"
+                  ],
+                  "description": "agent: an AI application may make the move after the person agreed. person: it only names the move"
+                },
+                "needs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 20,
+                  "description": "ids of fields Jira asks for on this move"
+                }
+              },
+              "description": "ask to leave it open for a time"
+            }
+          }
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "ids of fields, for example duedate or customfield_10042",
+          "properties": {
+            "severity": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "severity; null: the priority of the ticket"
+            },
+            "asset": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "the system it is about"
+            },
+            "due": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "deadline"
+            },
+            "cve": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "CVE id"
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "who or what found it"
+            },
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "proof"
+            },
+            "openctem_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "id or address of the finding in OpenCTEM"
+            }
+          }
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "checked"
+          ],
+          "properties": {
+            "checked": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^\\S+$",
+              "description": "set by the skill when a ticket has a result"
+            }
+          }
+        },
+        "link_types": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "duplicate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "type of the link to the older ticket"
+            },
+            "exception": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "description": "type of the link to the accepted risk"
+            }
+          }
+        },
+        "who_may_close": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "in words, shown to the person"
+        },
+        "confirmed_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "role of the person who checked this file, no name"
+        },
+        "confirmed_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    }
+  }
+}
