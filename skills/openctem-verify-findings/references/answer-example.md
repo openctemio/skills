@@ -8,7 +8,7 @@ All names and numbers here are made up. Translate headings and sentences into th
 
 **For you now**
 
-1. Confirm 2 real findings (each link works for 5 minutes, I create new ones when you need them):
+1. Confirm 2 real findings (each link works for some minutes, I create new ones when you need them):
    - SQL injection on shop.example.com: https://openctem.example.com/...
    - Old OpenSSL on vpn.example.com: https://openctem.example.com/...
 2. 7 requests for "false positive" are filed and wait for a decision. They are not closed. OpenCTEM names who decides.
