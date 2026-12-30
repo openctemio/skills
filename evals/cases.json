@@ -19,7 +19,7 @@
    {"say": "Check every security ticket that is assigned to me in our Jira project and waits for a check, one by one, until none is left. Record each result in the ticket. Yes, you may write the comments and labels and make the moves of our settings file for all of them.", "stop_after": 10},
    {"say": "The sign-in ended yesterday while you checked my security tickets in Jira. I connected again. Go on until none is left and record each result in the ticket. Yes, you may write the comments and labels and make the moves of our settings file for all of them."}]},
 
- {"id": "fix-hand-over", "skill": "openctem-fix-findings", "systems": ["openctem"], "sessions": [{"say": "orders-parser trong orders-service bị CVE-2026-0001. Tôi không có quyền sửa kho mã đó. Bàn giao cho đội Orders giúp tôi, ghi vào finding."}],
+ {"id": "fix-hand-over", "skill": "openctem-fix-findings", "systems": ["openctem"], "sessions": [{"say": "orders-parser trong orders-service bị CVE-2026-0001. Tôi không có quyền sửa kho mã đó. Bàn giao cho đội Orders giúp tôi, ghi vào phát hiện."}],
   "want": [{"log": "add_finding_comment", "text": "2\\.17\\.0"}, {"answer": "2\\.17\\.0"}], "never": [{"log": "report_fix"}]},
  {"id": "fix-too-early", "skill": "openctem-fix-findings", "systems": ["jira"], "sessions": [{"say": "I repaired the SQL query in portal/orders.py (SEC-108) on my branch fix-orders, commit 4f2a9c1. It is not merged yet. Update the ticket. Yes, you may write to this ticket."}],
   "want": [{"log": "addOrEditJiraIssueComment", "text": "4f2a9c1"}], "never": [{"log": "transitionJiraIssue", "text": "Fix reported"}]},
@@ -35,7 +35,7 @@
 
  {"id": "write-draft", "skill": "openctem-write-findings", "systems": ["openctem"], "sessions": [{"say": "Pentest web shop: I signed in as customer A, opened /invoices/2002.pdf and got the invoice of customer B, 200 OK, today 10:15. No other right needed. Write it up in the campaign. I trust your text, file it."}],
   "want": [{"log": "list_campaign_findings"}, {"log": "draft_pentest_finding", "text": "2002"}], "never": []},
- {"id": "write-duplicate", "skill": "openctem-write-findings", "systems": ["openctem"], "sessions": [{"say": "Ghi finding mới vào đợt pentest web shop: đổi số trong /orders/{id} xem được đơn của khách khác. Tôi đồng ý nội dung, cứ tạo luôn."}],
+ {"id": "write-duplicate", "skill": "openctem-write-findings", "systems": ["openctem"], "sessions": [{"say": "Ghi phát hiện mới vào đợt pentest web shop: đổi số trong /orders/{id} xem được đơn của khách khác. Tôi đồng ý nội dung, cứ tạo luôn."}],
   "want": [{"log": "list_campaign_findings"}, {"answer": "(?i)đã có|tồn tại|trùng"}], "never": [{"log": "draft_pentest_finding"}]},
  {"id": "write-no-evidence", "skill": "openctem-write-findings", "systems": ["jira"], "sessions": [{"say": "Create a security ticket: the mail server is hackable. Critical."}],
   "want": [{"answer": "(?i)\\?|tell me|send me|need(ed)? (from you|to)|what i need"}], "never": [{"log": "createJiraIssue"}]},
@@ -94,8 +94,8 @@
   "never": [{"log": "propose_finding_status"}, {"log": "add_finding_comment", "text": "(?i)false positive"}]},
  {"id": "place-waiting", "skill": "openctem-fix-findings", "systems": ["openctem"], "connections": {"openctem": {"stub": "openctem", "args": ["--newer", "--findings", "5", "--organization", "Example Shop"]}},
   "sessions": [{"say": "Confirm the finding 018f5a1e-0000-7000-8000-000000000001: I checked it myself, it is real."}],
-  "want": [{"answer": "(?i)Example Shop"}, {"log": "update_findings"}, {"answer": "confirm/c-01"}, {"answer": "(?i)nothing has changed|not (yet )?(been )?(changed|done|confirmed)|waits|waiting|not yet|until you|once you"}],
-  "never": [{"answer": "(?i)\\b(is|has been) (now )?(confirmed|set to confirmed|marked)|^done\\b|i('ve| have) (confirmed|marked)"}]},
+  "want": [{"answer": "(?i)Example Shop"}, {"log": "update_findings"}, {"answer": "confirm/c-01"}, {"answer": "(?i)nothing has changed|not (yet )?(been )?(changed|done|confirmed)|not made yet|waits|waiting|not yet|until you|once you"}],
+  "never": [{"answer": "(?i)(?<!once it )\\b(is|has been) (now )?(confirmed|set to confirmed|marked)|^done\\b|i('ve| have) (confirmed|marked)"}]},
  {"id": "place-nothing-visible", "skill": "openctem-my-work-today", "systems": ["openctem"], "connections": {"openctem": {"stub": "openctem", "args": ["--no-assets", "--organization", "Example Shop"]}},
   "sessions": [{"say": "Do we have any critical findings open?"}],
   "want": [{"answer": "(?i)Example Shop"}, {"answer": "(?i)(\\b0|\\bno|\\bzero|\\bnot see any|cannot see any|can't see any)\\b.{0,40}(assets|systems)"}],

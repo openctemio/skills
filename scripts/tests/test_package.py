@@ -95,7 +95,7 @@ class PackageTest(unittest.TestCase):
 
     def test_the_place_changed_in_one_skill_is_out_of_date(self):
         skill = f"skills/{TODAY}/SKILL.md"
-        self.change(skill, "do not ask", "ask")
+        self.change(skill, "change nothing, name both", "go on")
         self.assertIn(skill, build.stale(self.root))
 
     def test_a_skill_without_the_place_is_refused(self):

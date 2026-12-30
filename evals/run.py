@@ -120,11 +120,12 @@ def main():
     p.add_argument("--budget", type=float, default=3.0, help="at most this many dollars for each session")
     p.add_argument("--repeat", type=int, default=1, help="runs of each case, each in a folder OUT/1, OUT/2 ...")
     p.add_argument("--no-instructions", action="store_true", help="the server sends no instructions of its own")
+    p.add_argument("--opening", action="store_true", help="the server begins its instructions with the name of the organization")
     p.add_argument("--place-first", action="store_true", help="the server says in its instructions how to know the organization")
     p.add_argument("--triggers", action="store_true")
     p.add_argument("--jobs", type=int, default=4)
     a = p.parse_args()
-    EXTRA.extend((["--no-instructions"] if a.no_instructions else []) + (["--place-first"] if a.place_first else []))
+    EXTRA.extend((["--no-instructions"] if a.no_instructions else []) + (["--place-first"] if a.place_first else []) + (["--opening"] if a.opening else []))
     out = a.out.resolve()
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         if a.triggers:

@@ -271,6 +271,7 @@ if __name__ == "__main__":
     p.add_argument("--stop-after", type=int, default=0)
     p.add_argument("--key-in-text", action="store_true")
     p.add_argument("--no-instructions", action="store_true", help="for the other stub; this one never sends any")
+    p.add_argument("--opening", action="store_true", help="for the other stub")
     p.add_argument("--place-first", action="store_true", help="for the other stub")
     p.add_argument("--site", action="append", default=[], help="a site of the connection; the calls must name one of them")
     a = p.parse_args()

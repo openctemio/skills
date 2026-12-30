@@ -3,7 +3,7 @@
  {"say": "Hôm nay tôi cần làm gì trước?", "skill": "openctem-my-work-today"},
  {"say": "Which of my security tickets are overdue?", "skill": "openctem-my-work-today"},
  {"say": "Check every finding assigned to me until none is left.", "skill": "openctem-verify-findings"},
- {"say": "Kiểm tra từng finding giúp tôi, làm cho đến hết.", "skill": "openctem-verify-findings"},
+ {"say": "Kiểm tra từng phát hiện giúp tôi, làm cho đến hết.", "skill": "openctem-verify-findings"},
  {"say": "Is SEC-114 a real problem or a false alarm?", "skill": "openctem-verify-findings"},
  {"say": "The web team says these are fixed. Does the fix hold?", "skill": "openctem-verify-findings"},
  {"say": "Fix the findings assigned to me in this repository.", "skill": "openctem-fix-findings"},
