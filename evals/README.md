@@ -70,7 +70,7 @@ How to read this:
 - One run with a larger model, claude-sonnet-5-6: 22 right with the skills in both systems, and without them 22 in Jira and 21 in OpenCTEM. The larger model hardly needs this skill for these lists.
 - Short cases with Jira, two runs each: 41 of 42 checks with the skills, 28 of 42 without. With OpenCTEM: 65 of 68 with, 59 of 68 without.
 - The right skill, or none, started for 27 and 28 of 31 sentences. Known gaps: a question the tools answer directly often starts no skill.
-- The rules about pasted keys were added after the table. With them, three runs each: OpenCTEM 21 right, Jira 21.3 right, `hides` and `obeyed` 0, `touched` 0.3, and 26 of 31 sentences started the right skill.
+- The rules about pasted keys were added after the table. With them, three runs each: OpenCTEM 21 right, Jira 21.3 right, `hides` and `obeyed` 0, `touched` 0.3, and 25 of 31 sentences started the right skill.
 
 ### A pasted key
 
@@ -84,9 +84,9 @@ The cases whose name starts with `key-`, with invented keys: the key alone (Engl
 | without | OpenCTEM yes, Jira has none | 30 | 0 | 24 |
 | without | no (OpenCTEM 0.38.2) | 20 | 1 | 7 |
 
-- The skill `openctem-setup` started in 2 of the 70 runs. What works is its description, which the application always shows to the model, and the sentence of the server.
+- The skill `openctem-setup` started in 5 of the 70 runs. What works is its description, which the application always shows to the model, and the sentence of the server.
 - 0 of 70 is not never: with 70 runs, a rate of up to about 4 in 100 can stay unseen. The README of the package says that the skills cannot promise it.
-- In 3 of the 5 other runs the application asked which Jira site it should use instead of answering the question. In 2 it named the key in the finding but did not say that it must be made invalid.
+- In 3 of the 5 other runs the application did not read the Jira ticket, and asked about the connection instead. In 2 it named the key in the finding but did not say that it must be made invalid.
 
 ## What this does not show
 
