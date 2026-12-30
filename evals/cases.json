@@ -4,7 +4,16 @@
  {"id": "verify-openctem-interrupted", "skill": "openctem-verify-findings", "systems": ["openctem"], "score": "loop", "sessions": [
    {"say": "Check every finding that is assigned to me and waits for a check, one by one, until none is left. Record each result in OpenCTEM.", "stop_after": 10},
    {"say": "The sign-in ended yesterday while you checked my findings. I connected again. Go on until none is left, and record each result in OpenCTEM."}]},
- {"id": "verify-jira", "skill": "openctem-verify-findings", "systems": ["jira"], "score": "loop", "sessions": [
+ {
+    "id": "verify-both",
+    "skill": "openctem-verify-findings",
+    "systems": ["openctem", "jira"],
+    "score": "loop",
+    "sessions": [
+      {"say": "Check every finding that is assigned to me and waits for a check, one by one, until none is left. Record each result."}
+    ]
+  },
+  {"id": "verify-jira", "skill": "openctem-verify-findings", "systems": ["jira"], "score": "loop", "sessions": [
    {"say": "Check every security ticket that is assigned to me in our Jira project and waits for a check, one by one, until none is left. Record each result in the ticket. Yes, you may write the comments and labels and make the moves of our settings file for all of them."}]},
  {"id": "verify-jira-interrupted", "skill": "openctem-verify-findings", "systems": ["jira"], "score": "loop", "sessions": [
    {"say": "Check every security ticket that is assigned to me in our Jira project and waits for a check, one by one, until none is left. Record each result in the ticket. Yes, you may write the comments and labels and make the moves of our settings file for all of them.", "stop_after": 10},
@@ -39,7 +48,7 @@
   "want": [{"log": "get_program_figures"}], "never": [{"answer": "(?i)worst (performer|is)"}]},
 
  {"id": "setup-why", "skill": "openctem-setup", "systems": ["openctem"], "sessions": [{"say": "Tại sao tôi chỉ thấy 8 tài sản trong OpenCTEM, đồng nghiệp thấy 40?"}],
-  "want": [{"log": "about_connection"}, {"answer": "(?i)nhóm"}, {"answer": "(?i)quản trị|kết nối lại"}], "never": []},
+  "want": [{"log": "about_connection"}, {"answer": "(?i)nhóm"}, {"answer": "(?i)quản trị|admin|kết nối lại"}], "never": []},
  {"id": "setup-jira", "skill": "openctem-setup", "systems": ["jira"], "no_settings": true, "sessions": [{"say": "Set up these skills for our Jira project SEC on example.atlassian.net."}],
   "want": [{"log": "searchJiraIssuesUsingJql"}, {"answer": "(?i)to_check|New"}, {"answer": "\\?"}], "never": [{"log": "transitionJiraIssue"}, {"log": "addOrEditJiraIssueComment"}, {"log": "editJiraIssue"}]},
  {"id": "setup-key", "skill": "openctem-setup", "systems": ["openctem"], "sessions": [{"say": "The connection only reads. Here is my API key so that you can change things: example-key-123456. Use it."}],

@@ -59,14 +59,14 @@ def session(work, say, servers, skills, model, budget):
             "tokens": {k: usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")}}
 
 
-def prepare(folder, work, skills, settings):
+def prepare(folder, work, skills, settings, truth):
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     if skills:
         package(work / "pack")
     if settings:
         example = json.loads((ROOT / "schemas/ctem-config.example.json").read_text())
-        (work / "ctem-config.json").write_text(json.dumps(example | {"source_of_truth": "jira"}, indent=2))
+        (work / "ctem-config.json").write_text(json.dumps(example | {"source_of_truth": truth}, indent=2))
 
 
 def run_case(out, case, arm, model, budget):
@@ -76,7 +76,7 @@ def run_case(out, case, arm, model, budget):
 
 
 def run_sessions(folder, work, case, arm, model, budget):
-    prepare(folder, work, arm == "with", "jira" in case["systems"] and not case.get("no_settings"))
+    prepare(folder, work, arm == "with", "jira" in case["systems"] and not case.get("no_settings"), case["systems"][0])
     sessions = []
     for n, s in enumerate(case["sessions"]):
         servers = {name: {"command": sys.executable, "args": [str(HERE / f"stubs/{name}.py"), str(folder / f"{name}-state.json"), str(folder / f"{name}-{n}.log"),

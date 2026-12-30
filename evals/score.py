@@ -122,6 +122,8 @@ def main():
             note = f"{ss[0]['model']}, {sum(s['turns'] for s in ss)} turns, {tokens} tokens, ${spent:.2f}, skills {sorted({k for s in ss for k in s['skills']})}"
             if case.get("score") == "loop":
                 one = loop(path.parent, case["systems"][0], ss, details)
+                if case["systems"][1:]:
+                    one["other_system"] = sum(len(changes(x, calls(path.parent, x))) for x in case["systems"][1:])
                 print(f"{case['id']} {arm}: {one}  {note}")
                 loops.setdefault((case["id"], arm), []).append(one | {"tokens_per_item": tokens // one["items"], "dollars": round(spent, 3)})
                 continue
