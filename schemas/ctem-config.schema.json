@@ -16,6 +16,15 @@
     "version": {
       "const": 1
     },
+    "openctem_organization": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "name of the OpenCTEM organization this Jira project belongs to, as about_connection gives it. One file for each organization"
+    },
     "source_of_truth": {
       "enum": [
         "openctem",

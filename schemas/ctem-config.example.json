@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.openctem.io/schemas/ctem-config-1.json",
   "version": 1,
+  "openctem_organization": "Example Shop",
   "source_of_truth": "openctem",
   "comment_language": null,
   "jira": {

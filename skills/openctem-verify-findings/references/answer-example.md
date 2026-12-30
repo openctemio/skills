@@ -4,14 +4,14 @@ All names and numbers here are made up. Translate headings and sentences into th
 
 ---
 
-**All 24 findings that waited for your check have a result: 9 real, 7 false positive, 4 need a person, 4 not enough data.**
+**Example Shop: all 24 findings that waited for your check have a result: 9 real, 7 false positive, 4 need a person, 4 not enough data.**
 
 **For you now**
 
 1. Confirm 2 real findings (each link works for 5 minutes, I create new ones when you need them):
    - SQL injection on shop.example.com: https://openctem.example.com/...
    - Old OpenSSL on vpn.example.com: https://openctem.example.com/...
-2. 7 requests for "false positive" wait for another person to decide. You cannot approve them yourself.
+2. 7 requests for "false positive" are filed and wait for a decision. They are not closed. OpenCTEM names who decides.
 
 **Real, most urgent first**
 

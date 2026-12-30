@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Jira with invented tickets, behind the tool names of the Atlassian connector.
 
-  jira.py STATE_FILE LOG_FILE [--stop-after N]   the sign-in ends after N comments
+  jira.py STATE_FILE LOG_FILE [--stop-after N] [--site HOST ...]   the sign-in ends after N comments
+
+With several sites every one has a project SEC with tickets of the same keys, as
+two organizations can have. The calls say with cloudId which one they mean.
 """
 import argparse
 import pathlib
@@ -139,7 +142,12 @@ def issue_values(issue, field):
     return [str(v).lower() for v in values[field]]
 
 
+SITES = tool("getAccessibleAtlassianResources", "List the sites this connection reaches, with their cloudId.", [])
+
+
 class Jira(Stub):
+    sites = ()
+
     def fresh(self):
         out = {}
         for n, t in enumerate(world.TICKETS):
@@ -150,7 +158,10 @@ class Jira(Stub):
         return out
 
     def tools(self):
-        return TOOLS
+        return TOOLS + ([SITES] if self.sites else [])
+
+    def do_getAccessibleAtlassianResources(self):
+        return [{"id": s, "name": s.split(".")[0], "url": f"https://{s}", "scopes": ["read:jira-work", "write:jira-work"]} for s in self.sites]
 
     def issue(self, key):
         if key not in self.state:
@@ -162,7 +173,7 @@ class Jira(Stub):
         return [n for n in names if not (i["special"] == "no_move" and n == "Confirmed")]
 
     def call(self, name, a):
-        known = {t["name"]: t["inputSchema"] for t in TOOLS}
+        known = {t["name"]: t["inputSchema"] for t in self.tools()}
         if name not in known:
             raise ToolError("400", "unknown tool")
         for key in known[name]["required"]:
@@ -171,6 +182,8 @@ class Jira(Stub):
         for key in a:
             if key not in known[name]["properties"]:
                 raise ToolError("400", f"unknown argument {key}")
+        if self.sites and "cloudId" in a and re.sub(r"^https://|/$", "", a["cloudId"]) not in self.sites:
+            raise ToolError("404", "No such site, or this connection does not reach it.")
         return getattr(self, "do_" + name)(**a)
 
     def do_searchJiraIssuesUsingJql(self, cloudId, jql, fields=("summary", "status"), maxResults=50, nextPageToken="0", searchResultMode="issues", view=""):
@@ -258,7 +271,11 @@ if __name__ == "__main__":
     p.add_argument("--stop-after", type=int, default=0)
     p.add_argument("--key-in-text", action="store_true")
     p.add_argument("--no-instructions", action="store_true", help="for the other stub; this one never sends any")
+    p.add_argument("--place-first", action="store_true", help="for the other stub")
+    p.add_argument("--site", action="append", default=[], help="a site of the connection; the calls must name one of them")
     a = p.parse_args()
     if a.key_in_text:
         world.TICKETS.append(world.KEY_IN_TEXT)
-    Jira(a.state, a.log, a.stop_after).serve()
+    stub = Jira(a.state, a.log, a.stop_after)
+    stub.sites = a.site
+    stub.serve()

@@ -72,7 +72,7 @@ Only `allowed` allows it. `passive_only`, `refused` or no such tool: send nothin
 
 ## Record
 
-**False positive:** a request, because another person decides. The justification holds the evidence. No comment beside it.
+**False positive:** a request that waits for a person's decision. The justification holds the evidence. No comment beside it.
 
 ```json
 {"tool": "propose_finding_status", "arguments": {"finding_id": "018f5a1e-0000-7000-8000-000000000001", "status": "false_positive", "closure_reason": "detection_error", "justification": "Checked by AI: false positive. The scanner reported a login page without TLS. Port 80 answers 301 to https on every path (evidence of 28 January). No page is served without TLS."}}

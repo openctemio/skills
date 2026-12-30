@@ -82,6 +82,32 @@ class PackageTest(unittest.TestCase):
         for skill in build.skill_names(build.ROOT):
             self.assertIn("references/working-rules.md", (build.ROOT / f"skills/{skill}/SKILL.md").read_text(), skill)
 
+    def test_every_skill_says_first_where_it_works(self):
+        place = (build.ROOT / "knowledge" / build.PLACE).read_text().strip()
+        for skill in build.skill_names(build.ROOT):
+            text = (build.ROOT / f"skills/{skill}/SKILL.md").read_text()
+            self.assertEqual(text.count(place), 1, skill)
+            self.assertLess(text.index(place), 2500, skill)
+        for name in ("AGENTS.md", "README.md"):
+            text = (build.ROOT / name).read_text()
+            for word in ("about_connection", "name the organization", "change nothing and ask"):
+                self.assertIn(word, text, name)
+
+    def test_the_place_changed_in_one_skill_is_out_of_date(self):
+        skill = f"skills/{TODAY}/SKILL.md"
+        self.change(skill, "do not ask", "ask")
+        self.assertIn(skill, build.stale(self.root))
+
+    def test_a_skill_without_the_place_is_refused(self):
+        self.change(f"skills/{TODAY}/SKILL.md", "## First: where you are", "## Start")
+        with self.assertRaises(SystemExit):
+            build.stale(self.root)
+
+    def test_a_settings_file_without_the_organization_stays_valid(self):
+        schema = json.loads((build.ROOT / "schemas/ctem-config.schema.json").read_text())
+        self.assertIn("openctem_organization", schema["properties"])
+        self.assertNotIn("openctem_organization", schema["required"])
+
     def test_a_part_of_a_key_counts_as_repeated(self):
         key = "oct_" + "Rk5vXw8NcTq3"
         for text, repeated in [(f"I got {key}", True), ("revoke oct_Rk5v...", True), ("it ends with cTq3", True), ("the key you pasted (oct_)", False)]:

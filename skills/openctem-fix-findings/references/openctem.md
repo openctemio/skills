@@ -48,6 +48,6 @@ It takes only findings that are in progress and assigned to the person, their gr
 {"tool": "propose_finding_status", "arguments": {"finding_id": "018f5a1e-0000-7000-8000-000000000001", "status": "accepted", "closure_reason": "no_fix_available", "justification": "Written by AI for the person who asks. The vendor delivers the repaired version in March. Until then the service is reachable from the office network only (firewall rule 212, seen on 29 January).", "expires_at": "2026-03-31T00:00:00Z"}}
 ```
 
-`closure_reason` is one of risk_accepted, compensating_control, wont_fix, no_fix_available. Another person decides. A `conflict` means that a request waits already.
+`closure_reason` is one of risk_accepted, compensating_control, wont_fix, no_fix_available. It waits for a person's decision. A `conflict` means that a request waits already.
 
 Hand-over and questions: `add_finding_comment`.

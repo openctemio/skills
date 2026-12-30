@@ -14,7 +14,15 @@ If that answers `permission_denied`, the tool cannot be used on this connection:
 
 Your OpenCTEM may be newer than this skill. When a tool in your list does a step of the skill better, for example hands you the next finding of a list together with its evidence, or changes many findings with one confirmation, use it as its description says. The rules of the skill stay.
 
-Several OpenCTEM servers are connected: ask which one, and never merge two organizations in one answer. `about_connection` names the organization and the person.
+## Several connections
+
+One connection is one person in one organization. `about_connection` names both, and whose data it reads: `data_scope` and `visible_assets`. Whether it may change something shows in your tools: with none that changes data, or with `sign_in` api_key, it only reads.
+
+Your application may show each connection under its own name. Such a name can be old, and some applications mix up two connections to the same address. So ask each one before you use it:
+
+- Two connections give the same organization, and the person expects two: say so, and that connecting again helps. Change nothing until then.
+- The person names an organization that no connection gives: say which ones you have. Do not take the nearest name.
+- An id belongs to one organization. `not_found` there does not mean that you should try it in the other.
 
 ## Read an answer
 
@@ -28,11 +36,13 @@ Several OpenCTEM servers are connected: ask which one, and never merge two organ
 A tool that changes something does one of two things:
 
 - It answers with the result. It is done; do not call it again.
-- It answers `confirmation_required`. Nothing has changed yet. Give the person the `confirmation_url`, say in one sentence what they confirm, and that the link works for a few minutes (`expires_in_seconds`). When they say it is done, call the same tool with the same arguments and the `confirmation_id`. `get_status` with kind confirmation tells whether they have decided.
+- It answers `confirmation_required`. Nothing has changed yet. Give the person the `confirmation_url`, say in one sentence what they confirm, and that the link works for a few minutes (`expires_in_seconds`). When they say it is done, call the same tool of the same connection with the same arguments and the `confirmation_id`. `get_status` with kind confirmation tells whether they have decided. Until then it waits: never count it as done.
 
 So ask for such links only when the person is there, at most ten at a time. `not_confirmed` means refused or too late: ask before you create a new link.
 
-A request for a false positive or an accepted risk is decided by another person. Say "requested", never "closed".
+A request for a false positive or an accepted risk waits until a person decides on it, often somebody else. The answer says who. Say "requested", never "closed".
+
+Some of a group were left out: give both numbers and the reason of each one left out. The answer says how to undo a change: pass it on. If it says nothing, say that the person can change it back on the page of the finding.
 
 ## A right is missing
 

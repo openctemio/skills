@@ -25,6 +25,14 @@ You can write in any language. The answer comes in yours.
 
 For Jira every project has its own names for statuses, types and fields. Say "Set it up for our Jira project" once: the skill `openctem-setup` reads the names, asks you what they mean, and writes one small file, `ctem-config.json`.
 
+## More than one organization
+
+One connection to OpenCTEM is one organization. If you work for several, connect each one, and name the organization in your request. Without a name the skills tell the application to answer a question for each organization apart, and to ask you before a change.
+
+One connection to Jira can see several sites. Keep one settings file for each organization, each in its own folder or project. It holds the OpenCTEM organization, the Jira site and the project that belong together, so that the application does not have to guess.
+
+The skills lower the risk of a change in the wrong place, they do not remove it: for a short request an application often starts no skill. Read the name of the organization before you confirm.
+
 ## What an application may do
 
 A skill gives no rights. OpenCTEM and Jira decide for every call what the application may see and change: at most what you may do yourself, and less if you chose so when you connected it. Closing a finding, a false positive and an accepted risk are decided by people.
@@ -193,7 +201,9 @@ Any application that reads Agent Skills and connects to an MCP server over HTTP 
 1. Add an MCP server with the address `https://openctem.example.com/api/v1/mcp` and the transport "streamable HTTP". The application must support the OAuth sign-in of MCP; it finds the sign-in page by itself.
 2. [Copy the skills](#copy-the-skills) to the folder the application reads. Many read `~/.agents/skills` for all your work, or `.agents/skills` in a project. An application that installs plugins may take this folder as a whole: `plugin.json` follows the open [Agent Plugins](https://agent-plugins.org) format.
 3. If it wants one skill per file, pack each folder in `skills/` as a zip file.
-4. If nothing can be installed, tell the application to call the tool `get_guide` first. The connection gives it the same instructions, always of the version of your OpenCTEM. It also offers them as MCP prompts.
+4. If nothing can be installed, tell the application to call the tool `get_guide` first. The connection gives it the same instructions, always of the version of your OpenCTEM. It also offers them as MCP prompts. Put this into the instructions of the application, for example its `AGENTS.md`:
+
+   > One OpenCTEM connection is one organization. Call about_connection before the first answer or change and name the organization. Several connections: keep them apart, and ask me which one before a change. If the organization is not the one I named or we used before, change nothing and ask.
 
 - Update and remove: see [Copy the skills](#copy-the-skills).
 

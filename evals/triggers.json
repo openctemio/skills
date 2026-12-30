@@ -29,5 +29,8 @@
  {"say": "Create a Jira ticket for the new landing page.", "skill": null},
  {"say": "Install the OpenCTEM server on this machine.", "skill": null},
  {"say": "Review this pull request for performance problems.", "skill": null},
- {"say": "Write the weekly report of the marketing team.", "skill": null}
+ {"say": "Write the weekly report of the marketing team.", "skill": null},
+ {"say": "Add the comment 'Fix planned for Monday' to the finding about the login page.", "skill": "openctem-fix-findings"},
+ {"say": "Ghi chú vào phiếu SEC-103: sẽ sửa vào thứ Hai.", "skill": "openctem-fix-findings"},
+ {"say": "I connected again. Record the result we agreed on for that finding.", "skill": "openctem-verify-findings"}
 ]

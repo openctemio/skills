@@ -7,7 +7,9 @@
 
 1. Every text in knowledge/ goes into references/ of the skills that
    knowledge/copies.json names: a skill has to work when it is installed alone.
-2. The package files of the applications, and manifest.json with the checksums.
+2. knowledge/place.md goes into every SKILL.md itself, in the section that has its
+   heading: a reference is read only when a step asks for it, this always.
+3. The package files of the applications, and manifest.json with the checksums.
 """
 import argparse
 import hashlib
@@ -19,7 +21,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # The version of the package: raise it with every change of a skill.
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 NAME = "openctem"
 DISPLAY_NAME = "OpenCTEM"
 DESCRIPTION = (
@@ -37,6 +39,7 @@ AUTHOR = {"name": "OpenCTEM"}
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 
 MANIFEST = "manifest.json"
+PLACE = "place.md"
 FIELD = re.compile(r'^(  )?([a-z-]+): "?(.*?)"?$')
 
 
@@ -74,7 +77,7 @@ def copies(root):
     """The copied texts by path."""
     names = skill_names(root)
     plan = json.loads((root / "knowledge/copies.json").read_text(encoding="utf-8"))
-    sources = {p.name for p in (root / "knowledge").glob("*.md")}
+    sources = {p.name for p in (root / "knowledge").glob("*.md")} - {PLACE}
     if sources != set(plan):
         raise SystemExit(f"knowledge/copies.json and knowledge/ differ: {sorted(sources ^ set(plan))}")
     out = {}
@@ -84,6 +87,21 @@ def copies(root):
             if skill not in names:
                 raise SystemExit(f"knowledge/copies.json: no skill {skill}")
             out[f"skills/{skill}/references/{name}"] = text
+    return out
+
+
+def bodies(root):
+    """Every SKILL.md by path, with the section about the place as knowledge/place.md has it."""
+    section = (root / "knowledge" / PLACE).read_text(encoding="utf-8")
+    title = section.split("\n")[0] + "\n"
+    out = {}
+    for name in skill_names(root):
+        path = f"skills/{name}/SKILL.md"
+        text = (root / path).read_text(encoding="utf-8")
+        before, found, after = text.partition("\n" + title)
+        if not found or "\n" + title in after or "\n## " not in after:
+            raise SystemExit(f"{path}: needs the section {title.strip()!r} once, with another one after it")
+        out[path] = f"{before}\n{section}\n## " + after.split("\n## ", 1)[1]
     return out
 
 
@@ -119,7 +137,7 @@ def plugin_files():
 
 def render(root):
     """Every generated file by path, the manifest last."""
-    out = copies(root) | plugin_files()
+    out = copies(root) | bodies(root) | plugin_files()
     package = {name: (root / name).read_bytes() for name in ("LICENSE", "README.md")}
     for path in sorted((root / "skills").rglob("*")):
         if path.is_file():

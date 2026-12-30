@@ -6,6 +6,8 @@ Problems and ideas are welcome as issues. For a new skill, open an issue first: 
 
 A skill must work when it is installed alone, so it cannot point to a file outside of its folder. Texts that several skills need are written in `knowledge/` and copied into the skills by `scripts/build.py`, as `knowledge/copies.json` says. The copies are committed. The check fails when one differs from its source.
 
+One of them, `knowledge/place.md`, goes into the body of every `SKILL.md`, as the section "First: where you are". An application may never open a reference, and which organization it works in must not depend on that. Change it only in `knowledge/`, and keep it short: every start of a skill pays for it.
+
 A workflow is written once, in `SKILL.md`. What differs between OpenCTEM and Jira is in `references/openctem.md` and `references/jira.md`. What differs between organizations is in their own settings file (`schemas/ctem-config.schema.json`), never in a skill.
 
 ## Rules for a skill

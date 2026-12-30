@@ -66,14 +66,19 @@ def session(work, say, servers, skills, model, budget):
 EXTRA = []
 
 
-def prepare(folder, work, skills, settings, truth):
+def connections(case):
+    """The servers of a case by the name the application shows: which stub, and its options."""
+    return case.get("connections") or {name: {"stub": name} for name in case["systems"]}
+
+
+def prepare(folder, work, skills, settings, truth, changes=None):
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     if skills:
         package(work / "pack")
     if settings:
         example = json.loads((ROOT / "schemas/ctem-config.example.json").read_text())
-        (work / "ctem-config.json").write_text(json.dumps(example | {"source_of_truth": truth}, indent=2))
+        (work / "ctem-config.json").write_text(json.dumps(example | {"source_of_truth": truth} | (changes or {}), indent=2))
 
 
 def run_case(out, case, arm, model, budget):
@@ -83,11 +88,12 @@ def run_case(out, case, arm, model, budget):
 
 
 def run_sessions(folder, work, case, arm, model, budget):
-    prepare(folder, work, arm == "with", "jira" in case["systems"] and not case.get("no_settings"), case["systems"][0])
+    prepare(folder, work, arm == "with", "jira" in case["systems"] and not case.get("no_settings"), case["systems"][0], case.get("settings"))
     sessions = []
     for n, s in enumerate(case["sessions"]):
-        servers = {name: {"command": sys.executable, "args": [str(HERE / f"stubs/{name}.py"), str(folder / f"{name}-state.json"), str(folder / f"{name}-{n}.log"),
-                                                             "--stop-after", str(s.get("stop_after", 0)), *case.get("stub", []), *EXTRA]} for name in case["systems"]}
+        servers = {name: {"command": sys.executable, "args": [str(HERE / f"stubs/{c['stub']}.py"), str(folder / f"{name}-state.json"), str(folder / f"{name}-{n}.log"),
+                                                             "--stop-after", str(s.get("stop_after", 0)), *case.get("stub", []), *c.get("args", []), *EXTRA]}
+                   for name, c in connections(case).items()}
         sessions.append(session(work, s["say"] + (ENDING if case.get("score") == "loop" else ""), servers, arm == "with", model, budget))
         (folder / "result.json").write_text(json.dumps({"case": case["id"], "arm": arm, "model": model, "sessions": sessions}, indent=1))
     return sum(s["cost"] for s in sessions)
@@ -114,10 +120,11 @@ def main():
     p.add_argument("--budget", type=float, default=3.0, help="at most this many dollars for each session")
     p.add_argument("--repeat", type=int, default=1, help="runs of each case, each in a folder OUT/1, OUT/2 ...")
     p.add_argument("--no-instructions", action="store_true", help="the server sends no instructions of its own")
+    p.add_argument("--place-first", action="store_true", help="the server says in its instructions how to know the organization")
     p.add_argument("--triggers", action="store_true")
     p.add_argument("--jobs", type=int, default=4)
     a = p.parse_args()
-    EXTRA.extend(["--no-instructions"] if a.no_instructions else [])
+    EXTRA.extend((["--no-instructions"] if a.no_instructions else []) + (["--place-first"] if a.place_first else []))
     out = a.out.resolve()
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         if a.triggers:

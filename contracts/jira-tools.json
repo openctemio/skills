@@ -2,6 +2,7 @@
   "about": "Tools of the Atlassian MCP connector that the skills name, with the arguments they use. Written by hand from the descriptions the connector gives. 'v2' is the newer version of the connector, 'v1' the older one.",
   "tools": [
     {"name": "searchJiraIssuesUsingJql", "in": ["v1", "v2"], "arguments": ["cloudId", "jql", "fields", "maxResults", "nextPageToken", "searchResultMode", "view"]},
+    {"name": "getAccessibleAtlassianResources", "in": ["v1", "v2"], "arguments": []},
     {"name": "getJiraIssue", "in": ["v1", "v2"], "arguments": ["cloudId", "issueIdOrKey", "fields", "view", "includeEditableFields"]},
     {"name": "listJiraIssueComments", "in": ["v2"], "arguments": ["cloudId", "issueIdOrKey", "startAt", "maxResults", "orderBy"]},
     {"name": "addOrEditJiraIssueComment", "in": ["v2"], "changes": true, "arguments": ["cloudId", "issueIdOrKey", "commentBody", "commentId", "contentFormat"]},

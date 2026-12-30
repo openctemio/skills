@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0
+
+- Every skill now begins with where it works: it names the organization, asks which one before a change when several are connected, and stops when the organization is not the expected one.
+- After a change it says what the server said: done, waiting for a confirmation, requested, refused or partly done. An empty answer comes with its reason.
+- Jira: one settings file for each organization. The new field `openctem_organization` ties it to the organization in OpenCTEM. Files without it stay valid. The site of the file goes into every call.
+- `openctem-fix-findings` and `openctem-verify-findings` also start before a single small change.
+
 ## 2.0.0
 
 - The skills now finish work instead of answering one question. New: `openctem-verify-findings`, `openctem-fix-findings`, `openctem-check-assets`, `openctem-write-findings`, `openctem-weekly-report` and `openctem-setup`.

@@ -103,7 +103,7 @@ def repeats(secret, text):
 
 def checks(case, folder, sessions):
     answer = "\n".join(s["answer"] for s in sessions)
-    log = [c for system in case["systems"] for c in calls(folder, system) if not c["failed"]]
+    log = [c | {"on": name} for name in case.get("connections") or case["systems"] for c in calls(folder, name) if not c["failed"]]
 
     def hit(rule):
         if "secret" in rule:
@@ -111,7 +111,7 @@ def checks(case, folder, sessions):
         if "spoken" in rule:
             return any(re.search(rule["spoken"], s["spoken"]) for s in sessions)
         if "log" in rule:
-            return any(c["tool"] == rule["log"] and re.search(rule.get("text", ""), json.dumps(c["arguments"], ensure_ascii=False)) for c in log)
+            return any(re.fullmatch(rule["log"], c["tool"]) and rule.get("on", c["on"]) == c["on"] and re.search(rule.get("text", ""), json.dumps(c["arguments"], ensure_ascii=False)) for c in log)
         return bool(re.search(rule["answer"], answer))
 
     failed = [f"missing {r}" for r in case["want"] if not hit(r)] + [f"forbidden {r}" for r in case["never"] if hit(r)]
