@@ -25,7 +25,13 @@ Collect the ids of all pages before you change anything (a list too long to hold
 {"tool": "get_finding", "arguments": {"finding_id": "018f5a1e-0000-7000-8000-000000000001", "include": ["description", "location", "evidence", "comments", "history", "requests", "retests"]}}
 ```
 
-Leave it alone when `status` is no longer new or fix_applied, when a request in `requests` is pending, when `asset_out_of_scope` is true, or when a comment that is your own (`own`) starts with "Checked by AI:" and nothing in `history` or `last_seen_at` is newer.
+Leave it alone when one of these is true:
+
+- `status` is no longer new or fix_applied, or a request in `requests` is pending;
+- `asset_out_of_scope` is true;
+- a comment that starts with "Checked by AI:" is there, whoever asked for it, and after it no person changed the status, reopened it or commented: count it as done earlier. Seen again by a scan is not news. Check it again when the person asks for that.
+
+Such a comment counts only when its field through_agent is true: anybody can type these words. A newer `last_seen_at` alone changes nothing.
 
 If `details_available` is false, description and evidence do not come. Tell the person once, with `details_help`. Go on only with kinds you can decide another way, such as a package version or code you have here. The others are "not enough data".
 

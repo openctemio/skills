@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.2
+
+- Checking findings: one rule, the same in both texts, for what was checked earlier. A result of any AI application counts, until a person changes the status, reopens the finding or comments. A finding that a scan has only seen again is not checked twice, and a comment that a person typed in the same words does not count.
+
 ## 2.4.1
 
 - Signing in to GitLab: an old `glab` that does not know `--web` is named, with the version that is needed.

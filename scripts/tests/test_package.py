@@ -5,6 +5,7 @@ broken package is worth nothing.
 """
 import json
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -174,6 +175,26 @@ class LongListTest(unittest.TestCase):
             for part in ("no limit on the size", "do not end your turn", "one cause", "A limit on changes is a pause",
                          "/loop", "no more room", "cannot be judged"):
                 self.assertIn(part, rules, f"{name}: {part}")
+
+
+class SkipRuleTest(unittest.TestCase):
+    """One rule says when a checked finding is left alone. Two texts that differ make two runs differ."""
+
+    RULE = re.compile(r'a comment that starts with "Checked by AI:".*?(?=\n)')
+
+    def test_the_main_text_and_the_openctem_file_say_the_same(self):
+        folder = build.ROOT / "skills" / VERIFY
+        main = self.RULE.findall((folder / "SKILL.md").read_text())
+        file = self.RULE.findall((folder / "references/openctem.md").read_text())
+        self.assertEqual((len(main), len(file)), (1, 1))
+        self.assertEqual(main, file)
+        for part in ("no person changed", "Seen again by a scan is not news"):
+            self.assertIn(part, main[0])
+
+    def test_only_a_marked_comment_counts(self):
+        text = (build.ROOT / "skills" / VERIFY / "references/openctem.md").read_text()
+        self.assertIn("only when its field through_agent is true", text)
+        self.assertNotIn("`last_seen_at` is newer", text)
 
 
 class RepositoryAccessTest(unittest.TestCase):

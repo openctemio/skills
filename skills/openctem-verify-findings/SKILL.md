@@ -4,7 +4,7 @@ description: Checks security findings one by one until none is left, decides wit
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or both. Changes data only as the person asked - comments, labels, confirmed findings and requests for a false positive. No scripts. A test of a live system only when it is allowed for that target and the person agreed.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   openctem-min-version: "0.38.2"
   openctem-tools: "list_findings get_finding get_asset get_vulnerability get_pentest_finding my_work list_finding_transitions search_knowledge check_scope add_finding_comment update_findings propose_finding_status about_connection"
   openctem-changes: "add_finding_comment update_findings propose_finding_status"
@@ -48,8 +48,8 @@ Four rules that hold at every step:
 **2. Read,** in batches of about ten. Take one finding with its evidence, comments and history. Leave it alone, with the reason in your notes, when:
 
 - its status changed since you collected it, or somebody asked for a decision that is still open;
-- a comment that starts with "Checked by AI:" is there and nothing happened after it: it is done, count it as done earlier;
-- it is on an asset out of scope: name it, do not test it, record nothing.
+- it is on an asset out of scope: name it, do not test it, record nothing;
+- a comment that starts with "Checked by AI:" is there, whoever asked for it, and after it no person changed the status, reopened it or commented: count it as done earlier. Seen again by a scan is not news. Check it again when the person asks for that.
 
 **3. Kind.** Read its instructions. Each file once, only when the first finding of that kind comes:
 
