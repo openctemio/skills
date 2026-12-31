@@ -7,5 +7,6 @@
     "name": "OpenCTEM"
   },
   "homepage": "https://docs.openctem.io",
+  "repository": "https://github.com/openctemio/skills",
   "license": "Apache-2.0"
 }

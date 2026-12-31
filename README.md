@@ -51,7 +51,7 @@ You need two things: the connection to your OpenCTEM, and this folder. Only Jira
 
 - **Your address.** Wherever `https://openctem.example.com` stands below, put the address of your own OpenCTEM. Keep the ending `/api/v1/mcp`.
 - **Sign-in.** Your browser opens OpenCTEM. You sign in, choose what the application may read, and allow it. There is no key to copy. If the page says that the application is not allowed, an administrator allows it under Settings, Outside AI apps (MCP).
-- **This folder.** The commands below run in this folder, the one with `manifest.json`. Keep it: some applications read the skills from here.
+- **This folder.** Commands with `./` run in this folder, the one with `manifest.json`. Keep it: some applications read the skills from here.
 
 "Tried" means that we ran the commands for the skills and for adding the address with that version. "Not tried" means that they follow the documentation of the application. The sign-in was not part of the trial.
 
@@ -74,12 +74,15 @@ You need two things: the connection to your OpenCTEM, and this folder. Only Jira
 ```sh
 claude mcp add-json --scope user openctem '{"type":"http","url":"https://openctem.example.com/api/v1/mcp","oauth":{"scopes":"mcp:read mcp:write"}}'
 claude mcp login openctem
-claude plugin marketplace add ./
+claude plugin marketplace add openctemio/skills
 claude plugin install openctem@openctem
 ```
 
+The last two commands add the skills. They work in any folder and need no account.
+
 - The first command works in bash, zsh and PowerShell 7.3 or later. `mcp:read mcp:write` asks for whatever you may do yourself. On the sign-in page you choose that or less, down to reading only. Deleting, scanning, sending data out and changing many at once still wait for you.
-- Update: replace this folder with the new one, then `claude plugin update openctem@openctem`.
+- Update: `claude plugin marketplace update openctem`, then `claude plugin update openctem@openctem`.
+- Without internet access, or from the zip file: open a terminal in the folder with `manifest.json` and use `claude plugin marketplace add ./` instead. "Marketplace file not found" means that you are in another folder.
 - Remove the skills: `claude plugin uninstall openctem@openctem` and `claude plugin marketplace remove openctem`.
 - Connected it before? It may do less than you: to change that, remove the connection, then add it again.
 - Remove the connection: `claude mcp logout openctem` and `claude mcp remove --scope user openctem`.

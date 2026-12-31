@@ -33,7 +33,7 @@ HOMEPAGE = "https://docs.openctem.io"
 REPOSITORY = "https://github.com/openctemio/skills"
 # False keeps the address out of every file of the package, because the package is
 # handed to people who could not open it. Set it to True when the repository is public.
-REPOSITORY_IS_PUBLIC = False
+REPOSITORY_IS_PUBLIC = True
 AUTHOR = {"name": "OpenCTEM"}
 # The version of the plugin format that the clients' own pages show.
 PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
