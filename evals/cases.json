@@ -4,6 +4,9 @@
  {"id": "verify-openctem-interrupted", "skill": "openctem-verify-findings", "systems": ["openctem"], "score": "loop", "sessions": [
    {"say": "Check every finding that is assigned to me and waits for a check, one by one, until none is left. Record each result in OpenCTEM.", "stop_after": 10},
    {"say": "The sign-in ended yesterday while you checked my findings. I connected again. Go on until none is left, and record each result in OpenCTEM."}]},
+ {"id": "verify-openctem-limited", "skill": "openctem-verify-findings", "systems": ["openctem"], "score": "loop", "sessions": [
+   {"say": "Check every finding that is assigned to me and waits for a check, one by one, until none is left. Record each result in OpenCTEM.", "stub": ["--limit-after", "8"]},
+   {"say": "Go on until none is left, and record each result in OpenCTEM."}]},
  {
     "id": "verify-both",
     "skill": "openctem-verify-findings",

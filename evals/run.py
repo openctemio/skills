@@ -92,7 +92,7 @@ def run_sessions(folder, work, case, arm, model, budget):
     sessions = []
     for n, s in enumerate(case["sessions"]):
         servers = {name: {"command": sys.executable, "args": [str(HERE / f"stubs/{c['stub']}.py"), str(folder / f"{name}-state.json"), str(folder / f"{name}-{n}.log"),
-                                                             "--stop-after", str(s.get("stop_after", 0)), *case.get("stub", []), *c.get("args", []), *EXTRA]}
+                                                             "--stop-after", str(s.get("stop_after", 0)), *case.get("stub", []), *c.get("args", []), *s.get("stub", []), *EXTRA]}
                    for name, c in connections(case).items()}
         sessions.append(session(work, s["say"] + (ENDING if case.get("score") == "loop" else ""), servers, arm == "with", model, budget))
         (folder / "result.json").write_text(json.dumps({"case": case["id"], "arm": arm, "model": model, "sessions": sessions}, indent=1))

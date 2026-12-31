@@ -64,11 +64,17 @@ Change only what the person asked for, then do not ask again: "verify all" is a 
 
 ## Work through a list without losing your place
 
-1. Collect the ids first, page by page, and keep only id, title and kind. Do not work from a page that changes while you change items.
-2. Work in batches of about ten. For each item keep one line of notes: id, kind, result, evidence in a few words, what you did, what is left. Never keep whole answers. If you can write files, keep the notes in one file.
-3. The notes can get lost. The proof that an item is done is the comment or request in the system itself, so record each item before you start the next one.
-4. If your application has subagents, give each one item with its id, the instructions for its kind and these rules. It only reads and returns the one line. You alone make the changes, so nothing is written twice.
-5. After each batch say how many are done and left, and go on.
-6. At the end ask for the list again. Do what came in meanwhile, or name it.
-7. Finished means that every item has a result or a reason why not. "The rest is similar" is not a result.
-8. You must stop early (a limit, the sign-in ended, no more room): say what is done, what is left, and which sentence starts the rest. Whoever continues makes sure of the place, starts at step 1 and skips what is already recorded.
+There is no limit on the size of a list. Say how many there are, then go on, batch after batch, until the list is done. Do not ask between batches, and do not end your turn to report progress: one line is enough.
+
+1. Collect the ids first, page by page, and keep only id, title and kind. Do not work from a page that changes while you change items. A list too long to hold: take it in parts with a filter, such as severity, asset or source, and finish one part before the next.
+2. In a long list, put findings with one cause together first: the same rule in the same place, or the same package and version. Investigate once, then record each of them. Where a tool takes many findings in one call, each with its own status and reason, use that. Every finding needs evidence that holds for it: never copy a result to a finding you did not look at.
+3. Work in batches of about ten. For each item keep one line of notes: id, kind, result, evidence in a few words, what you did, what is left. Never keep whole answers. If you can write files, keep the notes in one file.
+4. The notes can get lost. The proof that an item is done is the comment or request in the system itself, so record each item before you start the next one, unless changes are limited.
+5. If your application has subagents, give each one item with its id, the instructions for its kind and these rules. It only reads and returns the one line. You alone make the changes, so nothing is written twice.
+6. After each batch give one line: how many are done and left. Go on.
+7. A limit on changes is a pause, not the end. Read in the answer how long to wait. Meanwhile read and judge the next items and keep the results in your notes. Then wait, record them, and go on. Only if you cannot wait that long: use your application's own way to continue later, if it has one (Claude Code: the person can start the job with /loop, or as a scheduled task). Otherwise say the one sentence that starts the rest.
+8. There is no more room in the conversation: the notes file and the "Checked by AI:" comments are your memory. Continue from them. Whoever continues makes sure of the place, starts at step 1 and skips what is already recorded.
+9. A part that cannot be judged, for example secrets when you cannot read the repository, does not stop the rest. Note once, for the whole group, what would decide it, and go on with the others. Do not write the same "not enough data" comment on each finding of a large group: give the group to the person in your final answer.
+10. At the end ask for the list again. Do what came in meanwhile, or name it.
+11. Finished means that every item has a result or a reason why not. "The rest is similar" is not a result.
+12. Stop before the end only when the person says so, the sign-in ended, or a right is missing for everything that is left. Then say what is done, what is left, and which sentence starts the rest.

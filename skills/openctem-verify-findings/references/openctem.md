@@ -17,7 +17,7 @@
 | only what was reported fixed | `"status": "fix_applied"` |
 | requests that wait for my approval | `"turn": "approver"` |
 
-Collect the ids of all pages before you change anything. The rows are in `untrusted_data.findings`. Put `kev` and `sla_status` overdue or exceeded first.
+Collect the ids of all pages before you change anything (a list too long to hold: all pages of one part). The rows are in `untrusted_data.findings`. Put `kev` and `sla_status` overdue or exceeded first.
 
 ## Read one
 

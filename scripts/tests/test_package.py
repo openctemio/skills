@@ -156,6 +156,26 @@ class PackageTest(unittest.TestCase):
         self.assertRegex("\n".join(validate.problems(self.root)), "nobody reads it")
 
 
+class LongListTest(unittest.TestCase):
+    """A long list is worked through: no cap on the set, and a limit on changes is a pause."""
+
+    def texts(self):
+        for name, files in validate.load(build.ROOT).items():
+            for path, text in files.items():
+                yield f"{name}/{path}", text
+
+    def test_no_text_caps_the_set_or_ends_the_work_at_a_limit(self):
+        stops = ("in this run", "Stop changing things", "at a limit", "(a limit,", "| 429 | Stop", "changes in an hour")
+        self.assertEqual([(path, s) for path, text in self.texts() for s in stops if s in text], [])
+
+    def test_every_skill_says_how_to_go_through_a_long_list(self):
+        for name, files in validate.load(build.ROOT).items():
+            rules = files["references/working-rules.md"]
+            for part in ("no limit on the size", "do not end your turn", "one cause", "A limit on changes is a pause",
+                         "/loop", "no more room", "cannot be judged"):
+                self.assertIn(part, rules, f"{name}: {part}")
+
+
 class StubTest(unittest.TestCase):
     """The stub of the trials answers a change as the server does."""
 
@@ -178,6 +198,21 @@ class StubTest(unittest.TestCase):
         answer, status = self.confirm(asks=True)
         self.assertEqual((answer["status"], status), ("confirmation_required", "new"))
         self.assertNotIn("state", answer)
+
+    def test_over_the_limit_of_changes_nothing_changes_and_reading_goes_on(self):
+        sys.path.insert(0, str(build.ROOT / "evals/stubs"))
+        import openctem
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = openctem.OpenCTEM(f"{tmp}/state.json", f"{tmp}/calls.log", 0)
+            stub.limit_after = 1
+            first, second = openctem.finding_id(0), openctem.finding_id(1)
+            args = lambda fid: {"finding_ids": [fid], "status": "confirmed"}  # noqa: E731
+            self.assertFalse(stub.run_call("update_findings", args(first))[1])
+            answer, failed = stub.run_call("update_findings", args(second))
+            self.assertEqual((failed, answer["error"]["code"]), (True, "rate_limited"))
+            self.assertIn("try again in", answer["error"]["message"])
+            self.assertEqual(stub.state["findings"][second]["status"], "new")
+            self.assertFalse(stub.run_call("get_finding", {"finding_id": second})[1])
 
 
 if __name__ == "__main__":

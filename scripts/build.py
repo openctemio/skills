@@ -21,7 +21,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # The version of the package: raise it with every change of a skill.
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 NAME = "openctem"
 DISPLAY_NAME = "OpenCTEM"
 DESCRIPTION = (
