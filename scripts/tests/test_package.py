@@ -197,6 +197,37 @@ class SkipRuleTest(unittest.TestCase):
         self.assertNotIn("`last_seen_at` is newer", text)
 
 
+class NextStepTest(unittest.TestCase):
+    """Every result has a next step, and the work ends with one offer."""
+
+    def setUp(self):
+        folder = build.ROOT / "skills" / VERIFY
+        self.main, self.steps = (folder / "SKILL.md").read_text(), (folder / "references/next-step.md").read_text()
+
+    def rows(self):
+        table = self.steps.split("## For one finding")[1].split("Two rows fit")[0]
+        return [[c.strip() for c in line.strip("|").split("|")] for line in table.splitlines() if line.startswith("| ")][1:]
+
+    def test_every_result_has_a_row(self):
+        decide = self.main.split("**4. Decide.**")[1].split("**5. Record**")[0]
+        results = [line.split("|")[1].strip() for line in decide.splitlines() if line.startswith("| ")][1:]
+        self.assertGreaterEqual(len(results), 5)
+        first = [r[0].lower() for r in self.rows()]
+        for result in [*results, "the fix holds", "the fix does not hold"]:
+            self.assertTrue(any(f.startswith(result) for f in first), result)
+
+    def test_every_row_says_at_once_or_propose(self):
+        self.assertEqual({r[-1] for r in self.rows()}, {"at once", "propose"})
+
+    def test_giving_work_to_people_is_only_proposed(self):
+        self.assertEqual([r[-1] for r in self.rows() if "nobody has it" in r[0]], ["propose"])
+        self.assertIn("does not include giving work to people", self.main)
+
+    def test_the_end_has_one_offer_and_what_is_never_done(self):
+        for part in ("exactly one offer", "approve or reject a request", "Offer nothing", "Never print or try it"):
+            self.assertIn(part, self.steps)
+
+
 class RepositoryAccessTest(unittest.TestCase):
     """A skill that needs the code gets it safely, or says how the person can give it."""
 

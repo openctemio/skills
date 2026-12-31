@@ -1,7 +1,12 @@
 # Changelog
 
-## 2.4.2
+## 2.5.0
 
+Checking findings goes on to the next step.
+
+- A table says what follows each result, and whether it is done at once or only proposed. "Check everything" does not give work to people, and nothing on the list of what is never done depends on a right or a setting.
+- A leaked key or an exploited finding is named as soon as it is found.
+- The job ends with exactly one offer, the most urgent that applies, as one question that a "yes" answers. When nothing is left, it says so.
 - Checking findings: one rule, the same in both texts, for what was checked earlier. A result of any AI application counts, until a person changes the status, reopens the finding or comments. A finding that a scan has only seen again is not checked twice, and a comment that a person typed in the same words does not count.
 
 ## 2.4.1
