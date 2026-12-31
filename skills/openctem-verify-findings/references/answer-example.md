@@ -6,19 +6,14 @@ All names and numbers here are made up. Translate headings and sentences into th
 
 **Example Shop: all 24 findings that waited for your check have a result: 9 real, 7 false positive, 4 need a person, 4 not enough data.**
 
-**For you now**
-
-1. Confirm 2 real findings (each link works for some minutes, I create new ones when you need them):
-   - SQL injection on shop.example.com: https://openctem.example.com/...
-   - Old OpenSSL on vpn.example.com: https://openctem.example.com/...
-2. 7 requests for "false positive" are filed and wait for a decision. They are not closed. OpenCTEM names who decides.
+**For you now:** 7 requests for "false positive" wait for an approver. Those findings are not closed. OpenCTEM names who decides.
 
 **Real, most urgent first**
 
 | Finding | Evidence | State |
 |---|---|---|
-| Old OpenSSL on vpn.example.com, 018f5a1e-0000-7000-8000-000000000001 | 3.0.1 installed, repaired in 3.0.7, known to be exploited | waits for your confirmation |
-| SQL injection on shop.example.com, 018f5a1e-0000-7000-8000-000000000002 | The answer holds a database error for the parameter id | waits for your confirmation |
+| Old OpenSSL on vpn.example.com, 018f5a1e-0000-7000-8000-000000000001 | 3.0.1 installed, repaired in 3.0.7, known to be exploited | confirmed |
+| SQL injection on shop.example.com, 018f5a1e-0000-7000-8000-000000000002 | The answer holds a database error for the parameter id | confirmed |
 
 (7 more, all confirmed)
 

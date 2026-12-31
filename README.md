@@ -18,7 +18,7 @@ Then [connect your OpenCTEM](#install). Codex, Copilot and other applications ar
 | Skill | You say, for example | May change |
 |---|---|---|
 | `openctem-my-work-today` | "What needs me today?" | Nothing |
-| `openctem-verify-findings` | "Check all findings assigned to me until none is left" | Comments, confirmations, requests |
+| `openctem-verify-findings` | "Check all findings assigned to me until none is left" | Comments, confirmed findings, requests |
 | `openctem-fix-findings` | "Fix my findings in this repository" | Your code, comments, reported fixes, requests |
 | `openctem-check-cve` | "Do we have CVE-2026-0001?" | Nothing |
 | `openctem-check-assets` | "What is shop.example.com, and was it scanned?" | Nothing |
@@ -44,11 +44,11 @@ One connection to OpenCTEM is one organization. If you work for several, connect
 
 One connection to Jira can see several sites. Keep one settings file for each organization, each in its own folder or project. It holds the OpenCTEM organization, the Jira site and the project that belong together, so that the application does not have to guess.
 
-The skills lower the risk of a change in the wrong place, they do not remove it: for a short request an application often starts no skill. Read the name of the organization before you confirm.
+The skills lower the risk of a change in the wrong place, they do not remove it: for a short request an application often starts no skill. Read the name of the organization in the answer.
 
 ## What an application may do
 
-A skill gives no rights. OpenCTEM and Jira decide for every call what the application may see and change: at most what you may do yourself, and less if you chose so when you connected it. Closing a finding, a false positive and an accepted risk are decided by people.
+A skill gives no rights. OpenCTEM and Jira decide for every call what the application may see and change: at most what you may do yourself, and less if you chose so when you connected it. A change you ask for is made at once, in your name. OpenCTEM says when somebody has to approve it. The application never approves a request.
 
 Applications make mistakes. Read a result before you act on it, above all a "false positive".
 

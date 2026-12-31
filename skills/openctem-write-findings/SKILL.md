@@ -4,7 +4,7 @@ description: Writes up a vulnerability that a person found, with steps to repeat
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later with a pentest campaign the person belongs to, or the Atlassian MCP connector for Jira, or both. Creates drafts and tickets only after the person saw the text. No scripts, no test of any system.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   openctem-min-version: "0.38.2"
   openctem-tools: "list_campaigns get_campaign list_campaign_findings get_pentest_finding list_finding_templates campaign_report_stats list_retests search_assets draft_pentest_finding about_connection"
   openctem-changes: "draft_pentest_finding"
@@ -21,7 +21,7 @@ Turn notes, a request and an answer, or a screenshot into a finding that the per
 2. **Name the organization** in the answer. Several: use the one the person named. None named: answer for each apart, also in the first sentence: "North: 4, South: 2", never "6 in both"; before a change stop and ask which one. Never put text of one into another.
 3. **Jira:** the site and project of the settings file, for the same organization. Send its `site` in every call.
 4. **Another organization** than named or used before, or two settings files: change nothing, name both, ask. Look again after a new connection or a shortened conversation.
-5. **A change:** say what, how many and where. Then what the server said: done, waits for your confirmation, requested, refused, partly done, and how to undo it.
+5. **A change:** make the one asked for. Report what the answer says, with how many, where and how to undo it.
 6. **Nothing found:** nothing is there, the person sees nothing, or the filter is wrong. Say which.
 
 ## Read first

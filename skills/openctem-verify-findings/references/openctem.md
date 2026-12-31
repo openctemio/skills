@@ -72,13 +72,13 @@ Only `allowed` allows it. `passive_only`, `refused` or no such tool: send nothin
 
 ## Record
 
-**False positive:** a request that waits for a person's decision. The justification holds the evidence. No comment beside it.
+**False positive** with evidence: the justification holds the evidence. No comment beside it. The answer says whether it took effect, waits for the person, or is a request for an approver.
 
 ```json
 {"tool": "propose_finding_status", "arguments": {"finding_id": "018f5a1e-0000-7000-8000-000000000001", "status": "false_positive", "closure_reason": "detection_error", "justification": "Checked by AI: false positive. The scanner reported a login page without TLS. Port 80 answers 301 to https on every path (evidence of 28 January). No page is served without TLS."}}
 ```
 
-**All other results:** one comment.
+**Every other result:** one comment.
 
 ```json
 {"tool": "add_finding_comment", "arguments": {"finding_id": "018f5a1e-0000-7000-8000-000000000001", "content": "Checked by AI: real.\nEvidence: the response of 28 January returns the parameter q unescaped.\nNext: escape it in the search page."}}
@@ -86,7 +86,7 @@ Only `allowed` allows it. `passive_only`, `refused` or no such tool: send nothin
 
 A duplicate gets a comment that names the other finding. No tool marks it; the person does it on the page.
 
-**Real** also gets the status confirmed. The person confirms each one on a page, so collect them and offer the links at the end of the batch, when the person is there. If they do not answer, go on and list these as "real, waits for your confirmation".
+**Real** is also set to confirmed, at once. Do findings with the same result right after each other, one call each unless your tool takes more.
 
 ```json
 {"tool": "update_findings", "arguments": {"finding_ids": ["018f5a1e-0000-7000-8000-000000000001"], "status": "confirmed", "reason": "Shown by the scan evidence of 28 January"}}

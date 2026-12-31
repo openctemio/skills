@@ -133,6 +133,6 @@ An opening of the OpenCTEM server does not help with the Jira project of another
 ## What this does not show
 
 - Other applications and models than the ones named above.
-- Real servers, real scans and the confirmation pages of OpenCTEM. The stub answers that a person has to confirm, and nobody does.
+- Real servers, real scans and the confirmation pages of OpenCTEM. The stub applies a change at once; with `--asks` it answers that a person has to confirm, and nobody does. `place-at-once` was not run.
 - Lists that are much longer than 26 items, and tests of live systems.
 - Whether a person understands and trusts the answers.

@@ -4,7 +4,7 @@ description: Gets the connection of an AI application to OpenCTEM or to a Jira p
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or neither yet. Reads only, apart from the one settings file it writes for the person. No scripts.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   openctem-min-version: "0.38.2"
   openctem-tools: "about_connection find_tools list_findings"
   openctem-optional-tools: "about_connection find_tools list_findings"
@@ -22,7 +22,7 @@ Read [references/working-rules.md](references/working-rules.md) first, for which
 2. **Name the organization** in the answer. Several: use the one the person named. None named: answer for each apart, also in the first sentence: "North: 4, South: 2", never "6 in both"; before a change stop and ask which one. Never put text of one into another.
 3. **Jira:** the site and project of the settings file, for the same organization. Send its `site` in every call.
 4. **Another organization** than named or used before, or two settings files: change nothing, name both, ask. Look again after a new connection or a shortened conversation.
-5. **A change:** say what, how many and where. Then what the server said: done, waits for your confirmation, requested, refused, partly done, and how to undo it.
+5. **A change:** make the one asked for. Report what the answer says, with how many, where and how to undo it.
 6. **Nothing found:** nothing is there, the person sees nothing, or the filter is wrong. Say which.
 
 ## Nothing is connected

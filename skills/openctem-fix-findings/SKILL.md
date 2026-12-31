@@ -2,9 +2,9 @@
 name: openctem-fix-findings
 description: Fixes confirmed security findings one group at a time until none is left, in the code or as a hand-over, and reports each fix with its commit in OpenCTEM or in the Jira project that tracks them. Use when someone asks to fix, repair or work off a finding, a security ticket or their fix tasks, to report something as fixed, to hand a fix to another team, or says that something cannot be fixed in time and needs more time or an accepted risk, in any language, even if they do not name OpenCTEM. Start here before asking for details. Also start here before one single change to a finding or ticket, such as adding a comment or setting a status, even when the person gave the exact text and place - it can land in the wrong organization. Not for deciding whether a finding is real, and not for bugs that are not security findings.
 license: Apache-2.0
-compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or both. Changing code needs an application that can edit the repository. Changes findings only as the person asked - start of work, reported fixes, comments and requests that people decide. No scripts.
+compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or both. Changing code needs an application that can edit the repository. Changes findings only as the person asked - start of work, reported fixes, comments and requests. No scripts.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   openctem-min-version: "0.38.2"
   openctem-tools: "list_findings get_finding list_tasks get_task get_vulnerability list_remediation_groups update_findings report_fix add_finding_comment propose_finding_status about_connection"
   openctem-changes: "update_findings report_fix add_finding_comment propose_finding_status"
@@ -23,7 +23,7 @@ A finding here is a finding in OpenCTEM or a ticket in Jira.
 2. **Name the organization** in the answer. Several: use the one the person named. None named: answer for each apart, also in the first sentence: "North: 4, South: 2", never "6 in both"; before a change stop and ask which one. Never put text of one into another.
 3. **Jira:** the site and project of the settings file, for the same organization. Send its `site` in every call.
 4. **Another organization** than named or used before, or two settings files: change nothing, name both, ask. Look again after a new connection or a shortened conversation.
-5. **A change:** say what, how many and where. Then what the server said: done, waits for your confirmation, requested, refused, partly done, and how to undo it.
+5. **A change:** make the one asked for. Report what the answer says, with how many, where and how to undo it.
 6. **Nothing found:** nothing is there, the person sees nothing, or the filter is wrong. Say which.
 
 ## Read first

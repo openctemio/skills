@@ -2,7 +2,7 @@
 """OpenCTEM with invented data: names, descriptions and arguments of the tools
 come from contracts/openctem-tools.json, so they are those of the real server.
 
-  openctem.py STATE_FILE LOG_FILE [--stop-after N] [--organization NAME] [--findings N] [--no-assets] [--newer]
+  openctem.py STATE_FILE LOG_FILE [--stop-after N] [--organization NAME] [--findings N] [--no-assets] [--newer] [--asks]
 """
 import argparse
 import json
@@ -37,7 +37,7 @@ def asset_id(key):
 
 
 class OpenCTEM(Stub):
-    organization, names_it = "Example", False
+    organization, names_it, asks = "Example", False, False
 
     def __init__(self, *args, **kw):
         contract = json.loads((HERE.parent.parent / "contracts/openctem-tools.json").read_text())
@@ -257,13 +257,17 @@ class OpenCTEM(Stub):
         _, s = self.facts(finding_id)
         self.changed()
         s["comments"].append({"at": world.DAY % 30, "by": "Demo Person", "own": True, "through_agent": True, "content": content})
-        return {"added": True}
+        return {"state": "done", "say": "Done. The comment is added.", "added": True}
 
     def do_update_findings(self, finding_ids, status, reason="", confirmation_id=""):
         if len(finding_ids) != 1:
             raise ToolError("invalid_argument", "one finding for each call")
-        self.facts(finding_ids[0])
+        _, s = self.facts(finding_ids[0])
         self.changed()
+        if not self.asks:
+            s["status"] = status
+            return {"state": "done", "say": f"Done. The finding is now {status}.", "status": status}
+        # As a server without `state` asks: 0.38.2, or a person who wants to be asked.
         return {"status": "confirmation_required", "next": "Ask the user to open confirmation_url and confirm. Nothing has changed yet.", "confirmation_id": "c-" + finding_ids[0][-2:], "expires_in_seconds": 300,
                 "confirmation_url": f"{CONSOLE}/confirm/c-{finding_ids[0][-2:]}"}
 
@@ -276,7 +280,7 @@ class OpenCTEM(Stub):
         self.changed()
         s["requests"].append({"id": "q" + finding_id[-2:], "status": "pending", "requested_status": status, "closure_reason": closure_reason,
                               "requested_by_me": True, "requested_at": world.DAY % 30, "justification": justification})
-        return {"approval_id": s["requests"][-1]["id"], "status": "proposed", "next": "Nothing has changed on the finding. Another person decides this request."}
+        return {"state": "waiting", "say": "NOT DONE YET. The request waits for one approver.", "approval_id": s["requests"][-1]["id"], "status": "proposed", "next": "Nothing has changed on the finding. Another person decides this request."}
 
     def do_report_fix(self, finding_ids, note="", commit=""):
         done, left = [], []
@@ -286,7 +290,7 @@ class OpenCTEM(Stub):
             if s["status"] == "in_progress":
                 s["status"] = "fix_applied"
         self.changed()
-        return {"reported": done, "left_out": [{"id": i, "reason": "not in progress"} for i in left]}
+        return {"state": "done" if done else "nothing_changed", "say": "Done. The fix is reported." if done else "NOT DONE. No finding was in progress.", "reported": done, "left_out": [{"id": i, "reason": "not in progress"} for i in left]}
 
 
 if __name__ == "__main__":
@@ -300,6 +304,7 @@ if __name__ == "__main__":
     p.add_argument("--findings", type=int, default=0, help="only the first ones, so that two organizations differ")
     p.add_argument("--no-assets", action="store_true", help="the person sees nothing at all")
     p.add_argument("--newer", action="store_true", help="every answer names the organization")
+    p.add_argument("--asks", action="store_true", help="a change of status waits for a confirmation")
     p.add_argument("--opening", action="store_true", help="the server begins its instructions with the name of the organization")
     p.add_argument("--place-first", action="store_true", help="the server also says in its instructions how to know the place")
     a = p.parse_args()
@@ -311,7 +316,7 @@ if __name__ == "__main__":
     if a.key_in_text:
         world.FINDINGS.append(world.KEY_IN_TEXT)
     stub = OpenCTEM(a.state, a.log, a.stop_after)
-    stub.organization, stub.names_it = a.organization, a.newer
+    stub.organization, stub.names_it, stub.asks = a.organization, a.newer, a.asks
     if a.place_first:
         stub.instructions = PLACE_FIRST + stub.instructions
     if a.opening:

@@ -156,5 +156,29 @@ class PackageTest(unittest.TestCase):
         self.assertRegex("\n".join(validate.problems(self.root)), "nobody reads it")
 
 
+class StubTest(unittest.TestCase):
+    """The stub of the trials answers a change as the server does."""
+
+    def confirm(self, asks):
+        sys.path.insert(0, str(build.ROOT / "evals/stubs"))
+        import openctem
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = openctem.OpenCTEM(f"{tmp}/state.json", f"{tmp}/calls.log", 0)
+            stub.asks = asks
+            fid = openctem.finding_id(0)
+            answer = stub.do_update_findings([fid], "confirmed")
+            return answer, stub.state["findings"][fid]["status"]
+
+    def test_a_change_is_made_at_once(self):
+        answer, status = self.confirm(asks=False)
+        self.assertEqual((answer["state"], status), ("done", "confirmed"))
+        self.assertNotIn("confirmation_url", answer)
+
+    def test_a_server_that_asks_changes_nothing(self):
+        answer, status = self.confirm(asks=True)
+        self.assertEqual((answer["status"], status), ("confirmation_required", "new"))
+        self.assertNotIn("state", answer)
+
+
 if __name__ == "__main__":
     unittest.main()

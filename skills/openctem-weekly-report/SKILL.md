@@ -4,7 +4,7 @@ description: Writes a short report on how the security work of an organization o
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or both. Reads only. No scripts, no internet access.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   openctem-min-version: "0.38.2"
   openctem-tools: "get_program_figures finding_stats list_findings compliance_posture about_connection"
   openctem-optional-tools: "get_program_figures finding_stats compliance_posture about_connection"
@@ -20,7 +20,7 @@ Give a reader who has two minutes the state, the change and the decisions. Every
 2. **Name the organization** in the answer. Several: use the one the person named. None named: answer for each apart, also in the first sentence: "North: 4, South: 2", never "6 in both"; before a change stop and ask which one. Never put text of one into another.
 3. **Jira:** the site and project of the settings file, for the same organization. Send its `site` in every call.
 4. **Another organization** than named or used before, or two settings files: change nothing, name both, ask. Look again after a new connection or a shortened conversation.
-5. **A change:** say what, how many and where. Then what the server said: done, waits for your confirmation, requested, refused, partly done, and how to undo it.
+5. **A change:** make the one asked for. Report what the answer says, with how many, where and how to undo it.
 6. **Nothing found:** nothing is there, the person sees nothing, or the filter is wrong. Say which.
 
 ## Read first

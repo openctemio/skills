@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0
+
+Changes are made at once, as OpenCTEM now does by default.
+
+- A change you ask for is made without a second question. The answer of the server says what happened: done, waiting, refused.
+- Checking findings records each result at once, real ones as confirmed. "Verify all" is the yes for the whole set.
+- Fixing starts the work on each finding when it begins.
+- A server or a person that wants to be asked works as before.
+- Install by the name of the repository, and a quick start in the README.
+
 ## 2.1.0
 
 - Every skill now begins with where it works: it names the organization, asks which one before a change when several are connected, and stops when the organization is not the expected one.
