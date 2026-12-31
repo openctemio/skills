@@ -37,7 +37,7 @@ Every skill has at least three sentences in `evals/triggers.json` and cases in `
 ## Versions
 
 - Raise `version` in the header of every skill you change, and `VERSION` in `scripts/build.py`. First number: a skill was removed or renamed, or works differently for the person. Second: new steps or a new skill. Third: better words.
-- Add a line to [CHANGELOG.md](CHANGELOG.md), and tag the commit `v` and the version.
+- Add a line to [CHANGELOG.md](CHANGELOG.md), and tag the commit `v` and the version. The release on GitHub is made from that tag.
 - `README.md` is part of the package and works without this repository. The steps with the address of this repository are in `.github/README.md`, which GitHub shows first.
 - `openctem-min-version` is the oldest OpenCTEM server that has all tools a skill cannot do without.
 
