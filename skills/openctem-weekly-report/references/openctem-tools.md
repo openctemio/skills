@@ -33,7 +33,7 @@ The name your application shows for a connection can be old or mixed up, so ask 
 
 ## Change something
 
-Make the change the person asked for; do not ask first. Then read `state` and pass on `say` in their language. done: do not call again. waiting: nothing has changed yet. refused or nothing_changed: say why and try no other way. unknown: read the item first. An older server has no `state`: `confirmation_required` means waiting.
+Make the change the person asked for without asking again. Only a fact it needs is asked for: to accept a risk, why and until when. Then read `state` and pass on `say` in their language. done: do not call again. waiting: nothing has changed yet. refused or nothing_changed: say why and try no other way. unknown: read the item first. An older server has no `state`: `confirmation_required` means waiting.
 
 **Waiting with a `confirmation_url`:** give the link, which works a few minutes (`expires_in_seconds`). An application that asks in the conversation gets the answer there. Go on with the rest. Once confirmed (`get_status`, kind confirmation), repeat the call on the same connection with the `confirmation_id`. At most ten links at a time. `not_confirmed`: refused or too late, ask before you try again.
 
