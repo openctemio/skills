@@ -13,6 +13,10 @@ A person pastes one: others can read it now.
 
 One stands in the text of a finding, a ticket, a comment or a file: do not repeat it either. Say where it is, for example "a key in line 18 of deploy/ci.yml", that it must be made invalid where it was made, and that the text should be cleaned.
 
+## Sign-ins on this machine
+
+Never open files that hold sign-ins (`.git-credentials`, `.netrc`, `.ssh`, a keychain) and never search the disk for them, also not with the values hidden. To learn whether you can read a repository, ask Git without a prompt. If it refuses, tell the person once per host and go on with other work.
+
 ## Which system is connected
 
 Look at your tools, whatever prefix your application puts before their names. A skill that has no `openctem.md` has these steps in its main text.

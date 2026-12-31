@@ -176,6 +176,55 @@ class LongListTest(unittest.TestCase):
                 self.assertIn(part, rules, f"{name}: {part}")
 
 
+class RepositoryAccessTest(unittest.TestCase):
+    """A skill that needs the code gets it safely, or says how the person can give it."""
+
+    SKILLS = (VERIFY, "openctem-fix-findings")
+
+    def text(self, skill, path):
+        return (build.ROOT / "skills" / skill / path).read_text()
+
+    def test_the_skills_that_need_code_read_one_shared_text(self):
+        for skill in self.SKILLS:
+            self.assertIn("](references/repository.md)", self.text(skill, "SKILL.md"), skill)
+            self.assertEqual(self.text(skill, "references/repository.md"),
+                             (build.ROOT / "knowledge/repository.md").read_text(), skill)
+
+    def test_the_text_keeps_sign_ins_and_the_repository_safe(self):
+        text = (build.ROOT / "knowledge/repository.md").read_text()
+        for must in (
+            "Never search the disk", "credential file", "keychain", "environment variables",
+            "GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never GIT_ASKPASS= git ls-remote",
+            "came from a scan report", "said yes for that host", "core.hooksPath=/dev/null",
+            "--no-recurse-submodules", "cat-file blob", "no push", "once for each host",
+            "gh auth login", "glab auth login", "Git Credential Manager", "read-only token",
+            "full rights", "https://docs.openctem.io/user-guide/let-your-ai-app-read-code/",
+            "also not with the values hidden", "git credential fill", "`code_access.fetch`",
+            "named the repository or confirmed it", "At the start of a run",
+            "protocol.allow=never", "http.followRedirects=false", "fetch.fsckObjects=true",
+        ):
+            self.assertIn(must, text)
+
+    def test_every_skill_is_told_to_leave_sign_ins_alone(self):
+        text = (build.ROOT / "knowledge/working-rules.md").read_text()
+        self.assertIn("Never open files that hold sign-ins", text)
+        self.assertIn("never search the disk for them, also not with the values hidden", text)
+
+    def test_a_name_in_a_finding_is_not_enough_to_fetch(self):
+        text = self.text(VERIFY, "references/code.md")
+        self.assertIn("`code_access.fetch`", text)
+        self.assertIn("only a claim of a report", text)
+
+    def test_a_hidden_value_is_not_looked_for(self):
+        text = self.text(VERIFY, "references/secret.md")
+        self.assertIn("Do not look for the hidden value in other findings, in the repository or in its history", text)
+        self.assertIn("at most the one reported line", text)
+        self.assertIn("scan the repository again", text)
+        self.assertNotIn("older commits", text)
+        self.assertNotIn("| the repository. The value is never sent |",
+                         self.text(VERIFY, "references/openctem.md"))
+
+
 class StubTest(unittest.TestCase):
     """The stub of the trials answers a change as the server does."""
 
