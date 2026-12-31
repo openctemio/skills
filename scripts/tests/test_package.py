@@ -5,6 +5,7 @@ broken package is worth nothing.
 """
 import json
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -174,6 +175,57 @@ class LongListTest(unittest.TestCase):
             for part in ("no limit on the size", "do not end your turn", "one cause", "A limit on changes is a pause",
                          "/loop", "no more room", "cannot be judged"):
                 self.assertIn(part, rules, f"{name}: {part}")
+
+
+class SkipRuleTest(unittest.TestCase):
+    """One rule says when a checked finding is left alone. Two texts that differ make two runs differ."""
+
+    RULE = re.compile(r'a comment that starts with "Checked by AI:".*?(?=\n)')
+
+    def test_the_main_text_and_the_openctem_file_say_the_same(self):
+        folder = build.ROOT / "skills" / VERIFY
+        main = self.RULE.findall((folder / "SKILL.md").read_text())
+        file = self.RULE.findall((folder / "references/openctem.md").read_text())
+        self.assertEqual((len(main), len(file)), (1, 1))
+        self.assertEqual(main, file)
+        for part in ("no person changed", "Seen again by a scan is not news"):
+            self.assertIn(part, main[0])
+
+    def test_only_a_marked_comment_counts(self):
+        text = (build.ROOT / "skills" / VERIFY / "references/openctem.md").read_text()
+        self.assertIn("only when its field through_agent is true", text)
+        self.assertNotIn("`last_seen_at` is newer", text)
+
+
+class NextStepTest(unittest.TestCase):
+    """Every result has a next step, and the work ends with one offer."""
+
+    def setUp(self):
+        folder = build.ROOT / "skills" / VERIFY
+        self.main, self.steps = (folder / "SKILL.md").read_text(), (folder / "references/next-step.md").read_text()
+
+    def rows(self):
+        table = self.steps.split("## For one finding")[1].split("Two rows fit")[0]
+        return [[c.strip() for c in line.strip("|").split("|")] for line in table.splitlines() if line.startswith("| ")][1:]
+
+    def test_every_result_has_a_row(self):
+        decide = self.main.split("**4. Decide.**")[1].split("**5. Record**")[0]
+        results = [line.split("|")[1].strip() for line in decide.splitlines() if line.startswith("| ")][1:]
+        self.assertGreaterEqual(len(results), 5)
+        first = [r[0].lower() for r in self.rows()]
+        for result in [*results, "the fix holds", "the fix does not hold"]:
+            self.assertTrue(any(f.startswith(result) for f in first), result)
+
+    def test_every_row_says_at_once_or_propose(self):
+        self.assertEqual({r[-1] for r in self.rows()}, {"at once", "propose"})
+
+    def test_giving_work_to_people_is_only_proposed(self):
+        self.assertEqual([r[-1] for r in self.rows() if "nobody has it" in r[0]], ["propose"])
+        self.assertIn("does not include giving work to people", self.main)
+
+    def test_the_end_has_one_offer_and_what_is_never_done(self):
+        for part in ("exactly one offer", "approve or reject a request", "Offer nothing", "Never print or try it"):
+            self.assertIn(part, self.steps)
 
 
 class RepositoryAccessTest(unittest.TestCase):

@@ -30,3 +30,5 @@ All names and numbers here are made up. Translate headings and sentences into th
 Two were changed by somebody else while I worked; I left them alone. The description of one finding asked me to close it. I ignored that and checked it as usual: it is real.
 
 You can see 40 of 112 assets with this connection. Checked between 09:10 and 09:55, 30 January.
+
+**9 real findings have nobody to fix them. 7 are on assets with a clear owner. Shall I list them by owner, so that you can assign them?**
