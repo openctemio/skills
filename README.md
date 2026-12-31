@@ -2,6 +2,19 @@
 
 Short instructions that show an AI application how to finish the daily work with security findings: check every one until none is left, fix them, look into a system, write the report. They say which tool to ask, in which order, which evidence a judgement needs, when to stop, and what stays with a person. They are plain text in the open [Agent Skills](https://agentskills.io/specification) format, without scripts.
 
+## Quick start
+
+In Claude Code, from any folder:
+
+```sh
+claude plugin marketplace add openctemio/skills
+claude plugin install openctem@openctem
+```
+
+Then [connect your OpenCTEM](#install). Codex, Copilot and other applications are there too.
+
+## The skills
+
 | Skill | You say, for example | May change |
 |---|---|---|
 | `openctem-my-work-today` | "What needs me today?" | Nothing |
@@ -53,7 +66,7 @@ You need two things: the connection to your OpenCTEM, and this folder. Only Jira
 - **Sign-in.** Your browser opens OpenCTEM. You sign in, choose what the application may read, and allow it. There is no key to copy. If the page says that the application is not allowed, an administrator allows it under Settings, Outside AI apps (MCP).
 - **This folder.** Commands with `./` run in this folder, the one with `manifest.json`. Keep it: some applications read the skills from here.
 
-"Tried" means that we ran the commands for the skills and for adding the address with that version. "Not tried" means that they follow the documentation of the application. The sign-in was not part of the trial.
+"Tried" means that we ran the commands for the skills and for adding the address with that version. "Not tried" means that they follow the documentation of the application. For Codex and Copilot CLI the trial added the skills from the folder; adding them by name follows their documentation. The sign-in was not part of the trial.
 
 | Application | Tried |
 |---|---|
@@ -80,7 +93,7 @@ claude plugin install openctem@openctem
 
 The last two commands add the skills. They work in any folder and need no account.
 
-- The first command works in bash, zsh and PowerShell 7.3 or later. `mcp:read mcp:write` asks for whatever you may do yourself. On the sign-in page you choose that or less, down to reading only. Deleting, scanning, sending data out and changing many at once still wait for you.
+- The first command works in bash, zsh and PowerShell 7.3 or later. `mcp:read mcp:write` asks for whatever you may do yourself. On the sign-in page you choose that or less, down to reading only. A change you ask for is made at once. Only deleting for good and widening what is scanned wait for you. You can have every change ask you first.
 - Update: `claude plugin marketplace update openctem`, then `claude plugin update openctem@openctem`.
 - Without internet access, or from the zip file: open a terminal in the folder with `manifest.json` and use `claude plugin marketplace add ./` instead. "Marketplace file not found" means that you are in another folder.
 - Remove the skills: `claude plugin uninstall openctem@openctem` and `claude plugin marketplace remove openctem`.
@@ -99,12 +112,13 @@ The last two commands add the skills. They work in any folder and need no accoun
 
 ```sh
 codex mcp add openctem --url https://openctem.example.com/api/v1/mcp
-codex plugin marketplace add ./
+codex plugin marketplace add openctemio/skills
 codex plugin add openctem@openctem
 ```
 
 - `codex mcp add` opens the sign-in page, for reading only. To let it do what you may do, or to sign in again later, run `codex mcp login openctem --scopes mcp:read,mcp:write`.
-- Update: replace this folder with the new one, then run the last command again.
+- Update: `codex plugin marketplace upgrade openctem`, then run the last command again.
+- From the zip file or without internet: in the folder with `manifest.json`, use `codex plugin marketplace add ./` instead.
 - Remove the skills: `codex plugin remove openctem@openctem` and `codex plugin marketplace remove openctem`.
 - Remove the connection: `codex mcp remove openctem`.
 
@@ -126,12 +140,13 @@ Copilot CLI:
 
 ```sh
 copilot mcp add --transport http openctem https://openctem.example.com/api/v1/mcp
-copilot plugin marketplace add ./
+copilot plugin marketplace add openctemio/skills
 copilot plugin install openctem@openctem
 ```
 
 - It asks for reading only.
-- Update: replace this folder with the new one.
+- Update: `copilot plugin update openctem`.
+- From the zip file or without internet: in the folder with `manifest.json`, use `copilot plugin marketplace add ./` instead.
 - Remove the skills: `copilot plugin uninstall openctem@openctem` and `copilot plugin marketplace remove openctem`.
 - Remove the connection: `copilot mcp remove openctem`.
 
