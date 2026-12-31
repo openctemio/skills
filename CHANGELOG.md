@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.1
+
+The steps to connect an application say what happens now.
+
+- OpenCode: its sign-in needs a client id that an administrator registers once. The old command ended with "does not support dynamic client registration".
+- Codex and Copilot CLI: you choose on the sign-in page how much the application may do. The steps said "for reading only".
+
 ## 2.5.0
 
 Checking findings goes on to the next step.

@@ -1,6 +1,6 @@
 {
   "name": "openctem",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "license": "Apache-2.0",
   "skills": [
     {
@@ -55,11 +55,11 @@
   "files": {
     ".agents/plugins/marketplace.json": "dd89bcdeb83208cb8eeef7ac58495f1b44123b77ed3ef311464d2ab20f7e44e2",
     ".claude-plugin/marketplace.json": "706db413f4307e0e972343d266c04a6fba7e214628f81a66a6cc8f2fe4f21f53",
-    ".claude-plugin/plugin.json": "09510cd91bc54f6b8a416e9d05282f6539bf5e1fe25df8a80528aa010cfac9e5",
+    ".claude-plugin/plugin.json": "5a69f7141c3856ffeaa262337663f8524ede84320e3da976d9324e63dd69a942",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "README.md": "5eb8444f9e36a1cb86376cafe87afbb1b19361b4232b57e3151dc88e51b1a76d",
-    "gemini-extension.json": "f78c9dfd98c23720f7d90fbfdcef34340c0ed15a5ce8240d2d1ca5f0aaabe450",
-    "plugin.json": "f6408166ca69d1d9bdd547f5450cf0d91af25421332384b48fb8533df473e487",
+    "README.md": "4c9cdeb7ff3999042befe53b9e5438093b6854e5b9cd35727fff05220398e179",
+    "gemini-extension.json": "742172724c15aac0bd324cbb72327c0484966e3b68066d65ead30c69c4aa9db8",
+    "plugin.json": "af372cf0b275015914d3f427c96a889875789b8a6f8fbad40fbaa72b9f7a74ed",
     "skills/openctem-check-assets/SKILL.md": "27f5e6f15b36f40474bc8194a4645cec1dd5fc45431a401e7f34954f00fc52d5",
     "skills/openctem-check-assets/references/answer-example.md": "f187c59e99a1b3fb0df285da9c5e115ea8aa28ec2d60493a7856fdb945eaa3dd",
     "skills/openctem-check-assets/references/jira-tools.md": "8b48061fb98fb28b50381cf0c7e8a2c28cd23eb3812e6964e71113155caebccc",
