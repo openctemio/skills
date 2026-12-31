@@ -5,27 +5,35 @@ Code and leaked secrets are judged in the repository. While you check findings y
 ## Where it is
 
 - Look only in the folder the person works in, or names. Never search the disk for it.
-- Never open a credential file or a keychain, and never read environment variables, to find a sign-in. Git uses the sign-in by itself, or there is none.
+- Never open a credential file (`.git-credentials`, `.netrc`, `.ssh`) or a keychain, never run `git credential fill`, and never read environment variables, to find a sign-in. Do not search the disk for them, also not with the values hidden. Git uses the sign-in by itself, or there is none.
 - Check that it is the right repository before you use it.
 - Read the commit of the finding with `git cat-file blob <commit>:<path>`. It checks nothing out.
 
 ## Ask Git, without a prompt
 
-`GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never git ls-remote <address>`
+`GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never GIT_ASKPASS= git ls-remote <address> HEAD`
 
-For an SSH address, also set GIT_SSH_COMMAND to `ssh -o BatchMode=yes`.
+`GIT_ASKPASS=` stays empty, so that no empty password is sent to the server. `LC_ALL=C` keeps the messages in English. For an SSH address, also set GIT_SSH_COMMAND to `ssh -o BatchMode=yes`.
 
 The address in a finding came from a scan report. Run this only for a host the person named or already uses in this work, with an https or SSH address. An address, commit or path with anything but letters, digits and `. _ - / : @` is not put into a command.
 
 ## A repository that is not on the machine, or a commit that is missing
 
-Fetch only when the person said yes for that host, once in this conversation. Fetch into a new empty folder outside their work, so that nothing is checked out and nothing from the repository runs:
+When may you fetch?
+
+- The finding has `code_access.fetch`: your organization confirmed that repository. Use its address and commit.
+- It has none, as with a server that does not send it yet: only when the person named the repository or confirmed it. The name in a finding is not enough.
+- In both cases, only after the person said yes for that host, once in this conversation.
+
+At the start of a run, collect the repositories and commits of all findings that need code, settle the sign-in for each host, and fetch them all. Reading then needs no network, so a sign-in that is forgotten later does no harm.
+
+For each repository and commit, in a new temporary folder that only you can open, outside their work:
 
 1. `git init --bare <folder>`
-2. `git -C <folder> -c core.hooksPath=/dev/null fetch --depth 1 --no-tags --no-recurse-submodules <address> <commit>`
-3. Read with `git -C <folder> cat-file blob <commit>:<path>`, and search with `git -C <folder> grep <word> <commit>`.
+2. `git -c core.hooksPath=/dev/null -c protocol.allow=never -c protocol.https.allow=always -c http.followRedirects=false -c fetch.fsckObjects=true --git-dir=<folder> fetch --depth=1 --no-tags --no-recurse-submodules <address> <commit>`
+3. Read with `git --git-dir=<folder> cat-file blob <commit>:<path>`, and search with `git --git-dir=<folder> grep <word> <commit>`.
 
-No checkout, no submodules, no build, no script of the repository. Leave out `--depth 1` only when older commits matter. Delete the folder at the end.
+For an SSH address that the person gave, put `protocol.ssh.allow=always` in place of the https one. A server that refuses a fetch by commit: fetch the branch of the finding without `--depth=1`, and use it only when the commit is in it. No checkout, worktree, submodule or LFS, and nothing from the repository is run. Delete the folder at the end.
 
 ## When Git refuses
 
