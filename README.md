@@ -94,6 +94,7 @@ claude plugin install openctem@openctem
 The last two commands add the skills. They work in any folder and need no account.
 
 - The first command works in bash, zsh and PowerShell 7.3 or later. `mcp:read mcp:write` asks for whatever you may do yourself. On the sign-in page you choose that or less, down to reading only. A change you ask for is made at once. Only deleting for good and widening what is scanned wait for you. You can have every change ask you first.
+- A very long list, and the application cannot wait for a limit of the server: put `/loop` before your sentence, for example `/loop Check all findings assigned to me until none is left`. It goes on while the session is open.
 - Update: `claude plugin marketplace update openctem`, then `claude plugin update openctem@openctem`.
 - Without internet access, or from the zip file: open a terminal in the folder with `manifest.json` and use `claude plugin marketplace add ./` instead. "Marketplace file not found" means that you are in another folder.
 - Remove the skills: `claude plugin uninstall openctem@openctem` and `claude plugin marketplace remove openctem`.

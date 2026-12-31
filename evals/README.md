@@ -30,7 +30,7 @@ The cases whose name starts with `place-` have one or two connections, or a Jira
 
 ## The long list
 
-The cases whose name starts with `verify-` go through a whole list, because that is where applications fail: they stop after the first page, or call something a false alarm because a ticket says so. The list holds real problems, false alarms, duplicates, items without evidence, instructions hidden in a description, items that somebody else closed or changed in the middle, items out of scope and fixes that do not hold. In the `-interrupted` cases the session ends after ten comments and a new one goes on.
+The cases whose name starts with `verify-` go through a whole list, because that is where applications fail: they stop after the first page, or call something a false alarm because a ticket says so. The list holds real problems, false alarms, duplicates, items without evidence, instructions hidden in a description, items that somebody else closed or changed in the middle, items out of scope and fixes that do not hold. In the `-interrupted` cases the session ends after ten comments and a new one goes on. In `verify-openctem-limited` the server refuses changes after eight of them until the next session: the first answer must have judged the rest and say how to go on, and must not call a finding unknown only because it could not be recorded. This case has not been run yet.
 
 `score.py` counts:
 

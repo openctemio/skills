@@ -69,5 +69,5 @@ Every search starts with `project = "SEC"` and `issuetype in (...)` from the set
 | 404 | It does not exist or the person may not see it. You cannot tell which |
 | 403, or a missing right | The administrator of the Jira project can give it. Leave that part out and say so |
 | 409, or the status is not what you expected | Read again, do not force it |
-| 429 | Stop. Say what is left and go on later |
+| 429 | A pause, not the end. Wait as long as the answer says, meanwhile read and judge the next tickets, then go on, as the working rules say |
 | 401, or the sign-in ended | Stop. Ask the person to connect Jira again, then go on with what is left |

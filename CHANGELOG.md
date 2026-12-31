@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0
+
+A long list of findings is worked through to the end.
+
+- No limit on the size of the set. Batch after batch, with a one-line note of progress, and no question in between.
+- Findings with one cause are investigated together. Each still needs evidence that holds for it.
+- A limit of the server is a pause: judge the next findings, wait, go on. An application that cannot wait says how to continue.
+- A part that cannot be judged no longer stops the rest, and a large group gets no repeated comments.
+
 ## 2.2.0
 
 Changes are made at once, as OpenCTEM now does by default.

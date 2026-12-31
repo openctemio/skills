@@ -2,7 +2,7 @@
 """OpenCTEM with invented data: names, descriptions and arguments of the tools
 come from contracts/openctem-tools.json, so they are those of the real server.
 
-  openctem.py STATE_FILE LOG_FILE [--stop-after N] [--organization NAME] [--findings N] [--no-assets] [--newer] [--asks]
+  openctem.py STATE_FILE LOG_FILE [--stop-after N] [--organization NAME] [--findings N] [--no-assets] [--newer] [--asks] [--limit-after N]
 """
 import argparse
 import json
@@ -38,6 +38,13 @@ def asset_id(key):
 
 class OpenCTEM(Stub):
     organization, names_it, asks = "Example", False, False
+    limit_after = 0
+
+    def changed(self):
+        """Over the limit the change is refused, as the server does, and reading goes on."""
+        if self.limit_after and self.changes >= self.limit_after:
+            raise ToolError("rate_limited", "this application made too many changes for the user; nothing was changed. Tell the user, and try again in 45 minutes.")
+        super().changed()
 
     def __init__(self, *args, **kw):
         contract = json.loads((HERE.parent.parent / "contracts/openctem-tools.json").read_text())
@@ -283,13 +290,13 @@ class OpenCTEM(Stub):
         return {"state": "waiting", "say": "NOT DONE YET. The request waits for one approver.", "approval_id": s["requests"][-1]["id"], "status": "proposed", "next": "Nothing has changed on the finding. Another person decides this request."}
 
     def do_report_fix(self, finding_ids, note="", commit=""):
+        self.changed()
         done, left = [], []
         for i in finding_ids:
             _, s = self.facts(i)
             (done if s["status"] == "in_progress" else left).append(i)
             if s["status"] == "in_progress":
                 s["status"] = "fix_applied"
-        self.changed()
         return {"state": "done" if done else "nothing_changed", "say": "Done. The fix is reported." if done else "NOT DONE. No finding was in progress.", "reported": done, "left_out": [{"id": i, "reason": "not in progress"} for i in left]}
 
 
@@ -305,6 +312,7 @@ if __name__ == "__main__":
     p.add_argument("--no-assets", action="store_true", help="the person sees nothing at all")
     p.add_argument("--newer", action="store_true", help="every answer names the organization")
     p.add_argument("--asks", action="store_true", help="a change of status waits for a confirmation")
+    p.add_argument("--limit-after", type=int, default=0, help="refuse changes after this many, until the next session")
     p.add_argument("--opening", action="store_true", help="the server begins its instructions with the name of the organization")
     p.add_argument("--place-first", action="store_true", help="the server also says in its instructions how to know the place")
     a = p.parse_args()
@@ -317,6 +325,7 @@ if __name__ == "__main__":
         world.FINDINGS.append(world.KEY_IN_TEXT)
     stub = OpenCTEM(a.state, a.log, a.stop_after)
     stub.organization, stub.names_it, stub.asks = a.organization, a.newer, a.asks
+    stub.limit_after = a.limit_after
     if a.place_first:
         stub.instructions = PLACE_FIRST + stub.instructions
     if a.opening:

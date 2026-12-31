@@ -4,7 +4,7 @@ description: Fixes confirmed security findings one group at a time until none is
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or both. Changing code needs an application that can edit the repository. Changes findings only as the person asked - start of work, reported fixes, comments and requests. No scripts.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   openctem-min-version: "0.38.2"
   openctem-tools: "list_findings get_finding list_tasks get_task get_vulnerability list_remediation_groups update_findings report_fix add_finding_comment propose_finding_status about_connection"
   openctem-changes: "update_findings report_fix add_finding_comment propose_finding_status"
@@ -59,4 +59,4 @@ A finding here is a finding in OpenCTEM or a ticket in Jira.
 | It is not real | Say so with the evidence, and offer the skill `openctem-verify-findings` |
 | Something is missing | Ask one question in a comment, and name who can answer it |
 
-**7. After each group** say how many are done and left, and go on. At the end ask for the set again and answer in the form shown in [references/answer-example.md](references/answer-example.md): fixed and reported, fixed and not delivered yet, handed over, requested, left with the reason.
+**7. After each group** say in one line how many are done and left, and go on with the next, however long the list is. Do not end your turn to report progress; a limit is a pause, as the working rules say. At the end ask for the set again and answer in the form shown in [references/answer-example.md](references/answer-example.md): fixed and reported, fixed and not delivered yet, handed over, requested, left with the reason.
