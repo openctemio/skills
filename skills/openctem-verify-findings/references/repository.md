@@ -49,6 +49,8 @@ The person does this in their own terminal, never in this conversation. A token 
 | GitLab, also their own | `glab auth login --hostname <host> --web --setup-git-credential-helper`, on a server without a browser `--device` instead of `--web` |
 | Azure DevOps, Bitbucket | Git Credential Manager: run `git ls-remote <address>` and sign in in the window |
 
+`unknown flag: --web` means that glab is too old: 1.125 or later is needed, and the package of a Linux system can be older. The page below says where to get it.
+
 A browser sign-in usually gives their full rights, writing included, until they sign out. On a shared machine or a server, or for a long run, a read-only token that ends soon is better.
 
 All steps, and how to end the access afterwards: https://docs.openctem.io/user-guide/let-your-ai-app-read-code/

@@ -4,7 +4,7 @@ description: Fixes confirmed security findings one group at a time until none is
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or both. Changing code needs an application that can edit the repository. Changes findings only as the person asked - start of work, reported fixes, comments and requests. No scripts.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   openctem-min-version: "0.38.2"
   openctem-tools: "list_findings get_finding list_tasks get_task get_vulnerability list_remediation_groups update_findings report_fix add_finding_comment propose_finding_status about_connection"
   openctem-changes: "update_findings report_fix add_finding_comment propose_finding_status"

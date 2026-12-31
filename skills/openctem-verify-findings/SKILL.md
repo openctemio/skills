@@ -4,7 +4,7 @@ description: Checks security findings one by one until none is left, decides wit
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.2 or later, or the Atlassian MCP connector for Jira, or both. Changes data only as the person asked - comments, labels, confirmed findings and requests for a false positive. No scripts. A test of a live system only when it is allowed for that target and the person agreed.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   openctem-min-version: "0.38.2"
   openctem-tools: "list_findings get_finding get_asset get_vulnerability get_pentest_finding my_work list_finding_transitions search_knowledge check_scope add_finding_comment update_findings propose_finding_status about_connection"
   openctem-changes: "add_finding_comment update_findings propose_finding_status"
