@@ -1,6 +1,6 @@
 {
   "name": "openctem",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "license": "Apache-2.0",
   "skills": [
     {
@@ -17,7 +17,7 @@
     },
     {
       "name": "openctem-fix-findings",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "openctem_min_version": "0.38.2",
       "description": "Fixes confirmed security findings one group at a time until none is left, in the code or as a hand-over, and reports each fix with its commit in OpenCTEM or in the Jira project that tracks them."
     },
@@ -35,7 +35,7 @@
     },
     {
       "name": "openctem-verify-findings",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "openctem_min_version": "0.38.2",
       "description": "Checks security findings one by one until none is left, decides with evidence whether each is real, a false positive or a duplicate, and records the result in OpenCTEM or in Jira."
     },
@@ -55,11 +55,11 @@
   "files": {
     ".agents/plugins/marketplace.json": "dd89bcdeb83208cb8eeef7ac58495f1b44123b77ed3ef311464d2ab20f7e44e2",
     ".claude-plugin/marketplace.json": "706db413f4307e0e972343d266c04a6fba7e214628f81a66a6cc8f2fe4f21f53",
-    ".claude-plugin/plugin.json": "c643bd7ba00c183060c8ad8b945fdcb672c376b5f9c1329c07fcf9147a5dde81",
+    ".claude-plugin/plugin.json": "205052cf6c384b9746694d7193e3b66e5a034024dfe8f1c28b4c3cca94e8e6c6",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "README.md": "5eb8444f9e36a1cb86376cafe87afbb1b19361b4232b57e3151dc88e51b1a76d",
-    "gemini-extension.json": "845fa2b576ee1a2008d23f4818f20c1f42fdaf35b0cc15223d82c0d6e6bef2ed",
-    "plugin.json": "b75d4fc2cb766e3d3bff9eccc39ecb9b2a5fe7b585b289a38f1c77d834756f20",
+    "gemini-extension.json": "ee7fb1893f0e5964b37db626261c60e1bad22dc251f5b599b109d028d682b826",
+    "plugin.json": "99961bb80ba0642b9274ea6d4bbbc157599b2bc0ba452c7bb6c68b5dc60b18e0",
     "skills/openctem-check-assets/SKILL.md": "27f5e6f15b36f40474bc8194a4645cec1dd5fc45431a401e7f34954f00fc52d5",
     "skills/openctem-check-assets/references/answer-example.md": "f187c59e99a1b3fb0df285da9c5e115ea8aa28ec2d60493a7856fdb945eaa3dd",
     "skills/openctem-check-assets/references/jira-tools.md": "8b48061fb98fb28b50381cf0c7e8a2c28cd23eb3812e6964e71113155caebccc",
@@ -72,7 +72,7 @@
     "skills/openctem-check-cve/references/jira.md": "dbcc51e0afb6329823e20f2071d6874a2895cea698dbc206ff99d7a3d22fa060",
     "skills/openctem-check-cve/references/openctem-tools.md": "4107637915cafe0d6dfed91602abb419769dd7f58d90b30229746adce25824ec",
     "skills/openctem-check-cve/references/working-rules.md": "8f7475a96cf84d928851af998a913bcc93f91fd49b87cb7c60fa0cba72b64d49",
-    "skills/openctem-fix-findings/SKILL.md": "ef4a4f541bcdcf3dc64c976fcdefa09b75840439953f8c1610cf091c8da6127a",
+    "skills/openctem-fix-findings/SKILL.md": "5bf5d349080ced79d0f4bdbf32ff97a4c88e9a5cf543c4e8c677ac1020ab5316",
     "skills/openctem-fix-findings/references/accepted-risk.md": "66b5c79d49b060383a0841e56d3867c6265fe149c737c9edfad7b51a03c51615",
     "skills/openctem-fix-findings/references/answer-example.md": "4bf35c94f015ab90509ee60c423715af598f76628a5e85abc89d1b83b524eab5",
     "skills/openctem-fix-findings/references/fix-by-kind.md": "36e6e8cc8497e4089ac855cbe32bf0c5ac660084ebcc9ffc0191fb4ec22c8f56",
@@ -80,6 +80,7 @@
     "skills/openctem-fix-findings/references/jira.md": "6f6ab8a7b33c40984f6daee5364d5cdb7f6de3b9dd827ad30a69c0594380b6f8",
     "skills/openctem-fix-findings/references/openctem-tools.md": "4107637915cafe0d6dfed91602abb419769dd7f58d90b30229746adce25824ec",
     "skills/openctem-fix-findings/references/openctem.md": "b4f3c50d1442f7a70ffea6f4aa04fa7825c31fa59245c515f86bb5ccd5d4f90b",
+    "skills/openctem-fix-findings/references/repository.md": "b544e21cb3ab4612fcf1c70a318eaa89d9441026d91fc1e718161fcd49b07323",
     "skills/openctem-fix-findings/references/working-rules.md": "8f7475a96cf84d928851af998a913bcc93f91fd49b87cb7c60fa0cba72b64d49",
     "skills/openctem-my-work-today/SKILL.md": "483eece9e6c0c6ab62a1789ca6955eb18affb83bdd89810543921c76ff097042",
     "skills/openctem-my-work-today/references/answer-example.md": "c2860e3b4b6f14dcc1b1c1d177f97cb923e9bcf04998f9cc69be03b31edb59d2",
@@ -91,7 +92,7 @@
     "skills/openctem-setup/references/jira-setup.md": "64b78477e3d2112d340b1d0b998b124307cdc3a184684c159cdbd5fa02a6fc5d",
     "skills/openctem-setup/references/jira-tools.md": "8b48061fb98fb28b50381cf0c7e8a2c28cd23eb3812e6964e71113155caebccc",
     "skills/openctem-setup/references/working-rules.md": "8f7475a96cf84d928851af998a913bcc93f91fd49b87cb7c60fa0cba72b64d49",
-    "skills/openctem-verify-findings/SKILL.md": "de5ff895bb4212e6cc99c8b33d4aafa65e7bf10e1c9e7b64d68a141977f62f66",
+    "skills/openctem-verify-findings/SKILL.md": "4be5abb7b473dd134d7e0e9be51b4068d1e517ec50a7e09ff4fa86c3149a56ca",
     "skills/openctem-verify-findings/references/answer-example.md": "4f7febe37c1fb4f1488e88f61018a03b529a91e623c14d5f350a71e957684bb0",
     "skills/openctem-verify-findings/references/code.md": "6901628f9b590c32e7c7e0cf8c035394301735f1d42fcf86d1bc1950d56cd84f",
     "skills/openctem-verify-findings/references/configuration.md": "52e945b349a7a0e43a74800cea5ce6159e62c397ac12d85c6646bf3807a5b54c",
@@ -103,7 +104,8 @@
     "skills/openctem-verify-findings/references/package.md": "c821669917880f2e18e84bd23484ce473e01562b43e023b5bbf89892d8406b72",
     "skills/openctem-verify-findings/references/pentest.md": "0e4570c00fc4ef194b5664cfd04786bf7431d0ffabde03f775bbf3771e574ca3",
     "skills/openctem-verify-findings/references/reported-fixed.md": "d3999aee998a5044725bc48da666c34836f03614c6a4b6f695cfd2cb9ffd8817",
-    "skills/openctem-verify-findings/references/secret.md": "25ff1abf63cfa52bdc4407073886fc4f378f2b8705bab549156b6ea105ce4a64",
+    "skills/openctem-verify-findings/references/repository.md": "b544e21cb3ab4612fcf1c70a318eaa89d9441026d91fc1e718161fcd49b07323",
+    "skills/openctem-verify-findings/references/secret.md": "5c21be4898b33a5d8294e6bded608fc1badaede5c2c0a3eb1fc82c84e5947e51",
     "skills/openctem-verify-findings/references/waiting-requests.md": "e084346b7297614c69e6818d686f78bf0ae8448b2fed26996e9d0ecffff922b8",
     "skills/openctem-verify-findings/references/web-and-network.md": "9c0ef3da79ca0105c93f9ef5860057e6f707bad46522c164dc9c4442fe7410fe",
     "skills/openctem-verify-findings/references/working-rules.md": "8f7475a96cf84d928851af998a913bcc93f91fd49b87cb7c60fa0cba72b64d49",

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.4.0
+
+Checking and fixing findings say how to get at the code safely.
+
+- The repository is looked for only in the folder the person works in or names. No search of the disk, and no look into stored sign-ins.
+- Git is asked without a prompt, and only on a host the person uses. A missing repository is fetched after a yes, with nothing checked out and nothing run.
+- A refused sign-in is said once for each host, with the steps: browser sign-in first, a read-only token for a shared machine or a long run.
+- While findings are checked, the repository is only read.
+
 ## 2.3.0
 
 A long list of findings is worked through to the end.

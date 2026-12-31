@@ -10,7 +10,8 @@ OpenCTEM sends the file and the line, never the value. That is intended: do not 
 ## Collect
 
 - File, line, title (which kind of secret) and history.
-- With the repository here: read that line only to see what kind of text it is. Describe it in words ("a key with the prefix of a cloud provider", "the word changeme").
+- With the repository here: read that line only to see what kind of text it is. Describe it in words ("a key with the prefix of a cloud provider", "the word changeme"). Never print it.
+- Cannot read the repository: do not use the code lines of other findings as a way around. Say what is missing, as `repository.md` says.
 - Is it in the code that is delivered or public? Is it still in older commits? A secret that was removed from the file is still in the history and still leaked.
 
 ## Decide

@@ -176,6 +176,37 @@ class LongListTest(unittest.TestCase):
                 self.assertIn(part, rules, f"{name}: {part}")
 
 
+class RepositoryAccessTest(unittest.TestCase):
+    """A skill that needs the code gets it safely, or says how the person can give it."""
+
+    SKILLS = (VERIFY, "openctem-fix-findings")
+
+    def text(self, skill, path):
+        return (build.ROOT / "skills" / skill / path).read_text()
+
+    def test_the_skills_that_need_code_read_one_shared_text(self):
+        for skill in self.SKILLS:
+            self.assertIn("](references/repository.md)", self.text(skill, "SKILL.md"), skill)
+            self.assertEqual(self.text(skill, "references/repository.md"),
+                             (build.ROOT / "knowledge/repository.md").read_text(), skill)
+
+    def test_the_text_keeps_sign_ins_and_the_repository_safe(self):
+        text = (build.ROOT / "knowledge/repository.md").read_text()
+        for must in (
+            "Never search the disk", "credential file", "keychain", "environment variables",
+            "GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never git ls-remote",
+            "came from a scan report", "said yes for that host", "core.hooksPath=/dev/null",
+            "--no-recurse-submodules", "cat-file blob", "no push", "once for each host",
+            "gh auth login", "glab auth login", "Git Credential Manager", "read-only token",
+            "full rights", "https://docs.openctem.io/user-guide/let-your-ai-app-read-code/",
+        ):
+            self.assertIn(must, text)
+
+    def test_a_secret_is_read_in_the_repository_and_nowhere_else(self):
+        text = self.text(VERIFY, "references/secret.md")
+        self.assertIn("lines of other findings", text)
+
+
 class StubTest(unittest.TestCase):
     """The stub of the trials answers a change as the server does."""
 
