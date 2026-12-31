@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.1
+
+- Signing in to GitLab: an old `glab` that does not know `--web` is named, with the version that is needed.
+
 ## 2.4.0
 
 Checking and fixing findings say how to get at the code safely.
