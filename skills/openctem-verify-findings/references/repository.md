@@ -8,7 +8,7 @@ Never open the place of a leaked secret, with any tool: the value would stand in
 
 1. Group the findings by Git host, repository, commit and file. Read a file once for all its findings.
 2. For each host take the first way below that works, and prove it with one small read of a repository of the set.
-3. No way for a host: send the message of "When nothing reads it" one time, with all hosts in it, and go on with everything else. Try again when the person says "done", and once at the end.
+3. Try every host before you write to the person. Then send the message of "When nothing reads it" one time, with all hosts in it and the steps of each, also GitHub when `gh` is there but not signed in. Go on with everything else. Try again when the person says "done", and once at the end.
 
 Nobody is there to answer, as in a job at night: do not ask and do not wait. Skip these findings and name the host in the result.
 
@@ -35,7 +35,7 @@ Neither the commit nor the recorded line fits: this is not the code of the findi
 
 ## When nothing reads it
 
-Give the steps here, complete, in the language of the person, for the application you are and the host of the finding. Choose one way. Not only a link. Put the real host and address in; never invent a command that is not here. You do not know whether a host of their own is GitHub, GitLab or another: ask only that.
+Give the steps here, complete, in the language of the person ("done" and "skip" too), for the application you are and the host of the finding. Choose one way. Not only a link. Put the real host and address in; never invent a command that is not here. You do not know whether a host of their own is GitHub, GitLab or another: ask only that.
 
 > 12 findings need the code on git.example.com, and nothing here can read it yet.
 > 1. In your own terminal run: (one command)
