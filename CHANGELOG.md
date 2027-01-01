@@ -8,8 +8,9 @@ The application reads the source code with what it has, and helps the person whe
 - When nothing reads a repository, the person gets the complete steps in the conversation, for their application and their Git host, one time. After "done" the application tries it itself and takes up the findings it put aside. "Skip" is an answer too.
 - A text for the administrator, where only an administrator may add a connector.
 - The code counts only when it is the same repository, at the commit of the finding or with the recorded line. Other code never supports "false positive".
-- The place of a leaked secret is never opened, with any tool. Before, one line could be read.
+- The place of a leaked secret is never opened, with any tool. To fix it, the file is opened only after the person said that the secret is revoked or changed.
 - The skill for connecting has a row for source code that cannot be read.
+- Shorter commands in Claude Code: `/openctem:verify-findings` in place of `/openctem:openctem-verify-findings`, and the same for the others. The old commands are gone after the update. Nothing changes in other applications.
 
 ## 2.7.0
 

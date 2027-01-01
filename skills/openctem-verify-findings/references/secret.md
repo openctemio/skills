@@ -11,7 +11,7 @@ OpenCTEM sends the file and the line, never the value. That is intended: do not 
 
 - File, line, title (which kind of secret) and history.
 - Judge it from its kind and its shape: the title, the rule and the description that OpenCTEM sends.
-- Never open the file or the line, with no tool, also when you can read the repository: the value would stand in this conversation.
+- Never open the file or the line, with no tool, also when you can read the repository: the value would stand in this conversation. To fix it, the file is opened only after the person said that the secret is revoked or changed.
 - Do not look for the hidden value in other findings, in the repository or in its history.
 - The finding carries no description: tell the person to scan the repository again with the current CI runner or sensor.
 - Is it in the code that is delivered or public? A secret that was removed from the file is still in the history and still leaked.

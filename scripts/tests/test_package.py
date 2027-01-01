@@ -48,13 +48,13 @@ class PackageTest(unittest.TestCase):
     def test_a_shared_text_changed_at_its_source_makes_every_copy_out_of_date(self):
         with (self.root / "knowledge/working-rules.md").open("a") as f:
             f.write("One more rule.\n")
-        copies = [f for f in build.stale(self.root) if f.endswith("working-rules.md")]
+        copies = [f for f in build.stale(self.root) if f.startswith("skills/") and f.endswith("working-rules.md")]
         self.assertEqual(len(copies), len(build.skill_names(self.root)))
 
     def test_a_changed_skill_makes_the_manifest_out_of_date(self):
         with (self.root / f"skills/{TODAY}/SKILL.md").open("a") as f:
             f.write("more\n")
-        self.assertEqual(build.stale(self.root), [build.MANIFEST])
+        self.assertIn(build.MANIFEST, build.stale(self.root))
 
     def test_every_package_file_says_the_same_version(self):
         for name in ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json", build.MANIFEST):
@@ -63,7 +63,8 @@ class PackageTest(unittest.TestCase):
     def test_the_manifest_lists_the_package_and_not_the_workshop(self):
         files = json.loads((build.ROOT / build.MANIFEST).read_text())["files"]
         self.assertIn("LICENSE", files)
-        self.assertEqual([f for f in files if f.split("/")[0] in ("evals", "contracts", "knowledge", "scripts", "schemas", ".github")], [])
+        self.assertEqual([f for f in files if f.split("/")[0] in ("evals", "contracts", "knowledge", "scripts", "schemas")], [])
+        self.assertEqual([f for f in files if f.startswith(".github/")], [".github/plugin/marketplace.json"])
 
     def test_the_package_names_no_repository_that_people_cannot_open(self):
         about = json.loads(build.plugin_files()["plugin.json"])
@@ -156,6 +157,90 @@ class PackageTest(unittest.TestCase):
     def test_a_file_nobody_links_is_found(self):
         (self.root / f"skills/{TODAY}/references/extra.md").write_text("x\n")
         self.assertRegex("\n".join(validate.problems(self.root)), "nobody reads it")
+
+
+class ClaudeCodeTest(unittest.TestCase):
+    """Claude Code puts the name of the plugin in front, so its copy has the short names. No other copy has them."""
+
+    FOLDER = build.ROOT / build.CLAUDE / "skills"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name) / "package"
+        shutil.copytree(build.ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "eval-out", "dist"))
+
+    def test_every_skill_is_there_once_with_its_short_name(self):
+        short = sorted(n.removeprefix("openctem-") for n in build.skill_names(build.ROOT))
+        self.assertEqual(sorted(p.name for p in self.FOLDER.iterdir()), short)
+        for name in short:
+            self.assertEqual(build.header((self.FOLDER / name / "SKILL.md").read_text())["name"], name)
+
+    def test_only_names_of_skills_differ(self):
+        names = "|".join(n.removeprefix("openctem-") for n in build.skill_names(build.ROOT))
+        for path in self.FOLDER.rglob("*.md"):
+            text = path.read_text().replace("\n  internal: true\n", "\n", 1)
+            text = re.sub(rf"`openctem:({names})`", r"`openctem-\1`", text)
+            text = re.sub(rf"(?m)^name: ({names})$", r"name: openctem-\1", text)
+            skill, rest = path.relative_to(self.FOLDER).as_posix().split("/", 1)
+            self.assertEqual(text, (build.ROOT / f"skills/openctem-{skill}" / rest).read_text(), path)
+
+    def test_no_long_name_is_left_except_for_get_guide(self):
+        for path in self.FOLDER.rglob("*.md"):
+            for line in path.read_text().splitlines():
+                if "get_guide" not in line:
+                    self.assertNotRegex(line, "openctem-(" + "|".join(n[9:] for n in build.skill_names(build.ROOT)) + ")\\b", path)
+
+    def test_get_guide_still_gets_the_long_name(self):
+        line = "Call `get_guide` with the skill `openctem-verify-findings`.\n"
+        made = build.claude_files(self.root, {f"skills/{VERIFY}/references/x.md": line})
+        self.assertEqual(made["claude-code/skills/verify-findings/references/x.md"], line)
+        call = '{"tool": "get_guide", "arguments": {"skill": "openctem-verify-findings"}}\n'
+        made = build.claude_files(self.root, {f"skills/{VERIFY}/references/x.md": call})
+        self.assertEqual(made["claude-code/skills/verify-findings/references/x.md"], call)
+
+    def test_a_changed_or_left_over_copy_is_out_of_date_and_repaired(self):
+        skill = "claude-code/skills/verify-findings/SKILL.md"
+        (self.root / skill).write_text("old\n")
+        gone = self.root / "claude-code/skills/gone/SKILL.md"
+        gone.parent.mkdir()
+        gone.write_text("old\n")
+        self.assertEqual(build.stale(self.root), [skill, "claude-code/skills/gone/SKILL.md"])
+        build.write(self.root)
+        self.assertEqual(build.stale(self.root), [])
+        self.assertFalse(gone.exists())
+
+    def test_a_change_of_a_skill_makes_the_copy_out_of_date(self):
+        with (self.root / f"skills/{TODAY}/SKILL.md").open("a") as f:
+            f.write("more\n")
+        self.assertIn("claude-code/skills/my-work-today/SKILL.md", build.stale(self.root))
+
+    def test_only_claude_code_is_sent_to_the_short_names(self):
+        def source(path):
+            return json.loads((build.ROOT / path).read_text())["plugins"][0]["source"]
+        self.assertEqual(source(".claude-plugin/marketplace.json"), "./claude-code")
+        self.assertEqual(source(".github/plugin/marketplace.json"), "./")
+        self.assertEqual(source(".agents/plugins/marketplace.json")["path"], "./")
+
+    def test_the_short_names_are_marked_as_internal(self):
+        for path in self.FOLDER.glob("*/SKILL.md"):
+            self.assertIn("\nmetadata:\n  internal: true\n", path.read_text())
+        for path in (build.ROOT / "skills").glob("*/SKILL.md"):
+            self.assertNotIn("internal:", path.read_text())
+
+
+class RevokedFirstTest(unittest.TestCase):
+    """The file with a leaked secret is opened only for the fix, and only after the person said that the secret is dead."""
+
+    def test_the_fix_waits_for_the_person(self):
+        folder = build.ROOT / "skills/openctem-fix-findings"
+        for path, want in (("SKILL.md", "do not open its file before the person says that the secret is revoked or changed"),
+                           ("references/fix-by-kind.md", "only the person does"),
+                           ("references/fix-by-kind.md", "do not open the file, with no tool"),
+                           ("references/repository.md", "after the person said that the secret is revoked or changed")):
+            self.assertIn(want, (folder / path).read_text(), path)
+        steps = (folder / "references/fix-by-kind.md").read_text().split("## Leaked secret")[1]
+        self.assertLess(steps.index("revokes or changes"), steps.index("open the file, take the old value out"))
 
 
 class LongListTest(unittest.TestCase):

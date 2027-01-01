@@ -9,7 +9,9 @@
    knowledge/copies.json names: a skill has to work when it is installed alone.
 2. knowledge/place.md goes into every SKILL.md itself, in the section that has its
    heading: a reference is read only when a step asks for it, this always.
-3. The package files of the applications, and manifest.json with the checksums.
+3. claude-code/ is the plugin for Claude Code, made from skills/: there every skill
+   has the name of the plugin in front, so its own name goes without "openctem-".
+4. The package files of the applications, and manifest.json with the checksums.
 """
 import argparse
 import hashlib
@@ -40,6 +42,7 @@ PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 
 MANIFEST = "manifest.json"
 PLACE = "place.md"
+CLAUDE = "claude-code"
 FIELD = re.compile(r'^(  )?([a-z-]+): "?(.*?)"?$')
 
 
@@ -105,15 +108,47 @@ def bodies(root):
     return out
 
 
+def claude_files(root, files):
+    """The plugin for Claude Code, from the texts of skills/ in files.
+
+    Another skill is named as Claude Code calls it. A line about get_guide keeps the
+    names: the server knows only the long ones. metadata.internal keeps installers
+    that search a repository for skills from listing each one twice.
+    """
+    names = skill_names(root)
+    other = re.compile("`(" + "|".join(names) + ")`")
+    out = {f"{CLAUDE}/LICENSE": (root / "LICENSE").read_text(encoding="utf-8")}
+    for path, text in files.items():
+        _, name, rest = path.split("/", 2)
+        short = name.removeprefix(NAME + "-")
+        lines = [s if "get_guide" in s else other.sub(lambda m: f"`{NAME}:{m[1].removeprefix(NAME + '-')}`", s) for s in text.split("\n")]
+        text = "\n".join(lines)
+        if rest == "SKILL.md":
+            # A header that is wrong in another way is for validate.py to name.
+            text = text.replace(f"\nname: {name}\n", f"\nname: {short}\n", 1)
+            text = text.replace("\nmetadata:\n", "\nmetadata:\n  internal: true\n", 1)
+        out[f"{CLAUDE}/skills/{short}/{rest}"] = text
+    return out
+
+
 def plugin_files():
     common = {"name": NAME, "version": VERSION, "description": DESCRIPTION}
     about = {"author": AUTHOR, "homepage": HOMEPAGE} | ({"repository": REPOSITORY} if REPOSITORY_IS_PUBLIC else {}) | {"license": LICENSE}
     return {
         # Open plugin format: Codex, Copilot CLI, Cursor, VS Code and others.
         "plugin.json": text_of({"$schema": PLUGIN_SCHEMA, **common, **about}),
-        # Claude Code: the folder is a marketplace with one plugin, itself.
+        # Claude Code installs the folder claude-code/, with the short names.
+        f"{CLAUDE}/.claude-plugin/plugin.json": text_of({**common, **about}),
+        # Claude on the web takes this whole folder as a plugin, with skills/.
         ".claude-plugin/plugin.json": text_of({**common, **about}),
         ".claude-plugin/marketplace.json": text_of({
+            "name": NAME,
+            "description": DESCRIPTION,
+            "owner": AUTHOR,
+            "plugins": [{"name": NAME, "source": f"./{CLAUDE}", "description": DESCRIPTION}],
+        }),
+        # Copilot CLI looks here before .claude-plugin/. It has no name in front: skills/.
+        ".github/plugin/marketplace.json": text_of({
             "name": NAME,
             "description": DESCRIPTION,
             "owner": AUTHOR,
@@ -143,6 +178,9 @@ def render(root):
         if path.is_file():
             package[path.relative_to(root).as_posix()] = path.read_bytes()
     package.update({name: text.encode() for name, text in out.items()})
+    made = claude_files(root, {n: d.decode() for n, d in package.items() if n.startswith("skills/")})
+    out |= made
+    package.update({name: text.encode() for name, text in made.items()})
     skills = []
     for name in skill_names(root):
         h = header(package[f"skills/{name}/SKILL.md"].decode(), name)
@@ -168,11 +206,19 @@ def stale(root):
         path = root / name
         if not path.is_file() or path.read_bytes() != text.encode():
             out.append(name)
-    return out
+    return out + leftovers(root)
+
+
+def leftovers(root):
+    """Files in claude-code/ that no skill makes any more, as after a rename."""
+    made = render(root)
+    return sorted(n for p in (root / CLAUDE).rglob("*") if p.is_file() and (n := p.relative_to(root).as_posix()) not in made)
 
 
 def write(root):
     old = stale(root)
+    for name in leftovers(root):
+        (root / name).unlink()
     for name, text in render(root).items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
