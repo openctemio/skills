@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.6.0
+
+Examples that the tools take, and one meaning of "urgent".
+
+- Setting many findings to confirmed or in progress is one call with `changes`, each finding with its own status and reason. The examples showed the older form, one call for each finding. Checking and fixing findings need OpenCTEM 0.38.5 or later for it.
+- The list of tools in `contracts/` is that of OpenCTEM 0.38.6, and a test runs every example in the guides against it.
+- Most urgent means priority P0 or known to be exploited, whatever the severity. No guide searches for critical findings alone any more.
+- A finding that scans have not seen lately is as urgent as before: it needs a retest.
+- Asked for a file, the answer is the link to the page with the same filter, which has the export.
+
 ## 2.5.1
 
 The steps to connect an application say what happens now.

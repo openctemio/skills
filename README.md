@@ -32,7 +32,7 @@ You can write in any language. The answer comes in yours.
 
 | Connected | What works |
 |---|---|
-| [OpenCTEM](https://docs.openctem.io) 0.38.2 or later | Everything, with the evidence of scans, the inventory, the coverage and the approvals |
+| [OpenCTEM](https://docs.openctem.io) 0.38.2 or later, and 0.38.5 to check and fix findings | Everything, with the evidence of scans, the inventory, the coverage and the approvals |
 | Only Jira, through the MCP connector of Atlassian | The work on tickets: check, fix, write up, report. There is no scan evidence, no inventory and no scope check behind a ticket, so "not enough data" comes more often |
 | Both | OpenCTEM holds the truth about a finding and nothing is written twice. Tickets that OpenCTEM does not know are done in Jira |
 

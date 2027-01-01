@@ -47,9 +47,9 @@ def changes(system, log):
         if c["failed"]:
             continue
         if system == "openctem":
-            ids = a.get("finding_ids") or [a.get("finding_id")]
+            ids = [c.get("finding_id") for c in a.get("changes") or []] or a.get("finding_ids") or [a.get("finding_id")]
             kind = {"add_finding_comment": "comment", "propose_finding_status": "request", "update_findings": "confirm", "report_fix": "fix"}.get(c["tool"])
-            text = a.get("content") or a.get("status", "")
+            text = a.get("content") or a.get("status") or " ".join(sorted({c.get("status", "") for c in a.get("changes") or []}))
         else:
             ids = [a.get("issueIdOrKey")]
             kind = {"addOrEditJiraIssueComment": "comment", "editJiraIssue": "label", "transitionJiraIssue": "move"}.get(c["tool"])
