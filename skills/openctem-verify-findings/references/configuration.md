@@ -7,7 +7,7 @@ For infrastructure code, cloud settings and failed compliance checks.
 - The resource, what the rule expects, what was found.
 - What the asset is for, who owns it, whether it is in use.
 - What the organization says about it, for example about public storage or encryption keys.
-- For infrastructure code with the repository here: the value after modules, variables and defaults. The value in one file can be set again in another.
+- For infrastructure code, in the repository as `repository.md` says: the value after modules, variables and defaults. The value in one file can be set again in another.
 
 Do not change or query a cloud account to find out, unless the person asked for exactly that and gave you the access.
 

@@ -270,6 +270,9 @@ class OpenCTEM(Stub):
     def do_update_findings(self, changes, confirmation_id=""):
         """Every finding is answered apart: changed, or left as it was and why."""
         ids = [c["finding_id"] for c in changes]
+        if self.asks and len(ids) > 1:
+            raise ToolError("invalid_argument", "several records in one call are only done where the change is made at once. Here the user is asked first, "
+                            "so nothing was changed. Send one record in each call.")
         if self.asks:
             # As a server without `state` asks: 0.38.2, or a person who wants to be asked.
             return {"status": "confirmation_required", "next": "Ask the user to open confirmation_url and confirm. Nothing has changed yet.", "confirmation_id": "c-" + ids[0][-2:], "expires_in_seconds": 300,

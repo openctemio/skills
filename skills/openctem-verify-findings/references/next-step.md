@@ -1,6 +1,6 @@
 # After the result: the next step
 
-Read once, with the first result. "At once" means without a question, inside what the person asked for. "Check" covers recording each result. It does not cover giving work to people, tickets, code changes or scans, also not with "check everything". The organization or the person wants to be asked: every "at once" becomes the link in the answer of the tool.
+Read once, with the first result. "At once" means without a question, inside what the person asked for. "Check" covers recording each result. It does not cover giving work to people, tickets, code changes or scans, also not with "check everything". The organization or the person wants to be asked: stop at the first link, as `openctem-tools.md` says.
 
 ## For one finding
 

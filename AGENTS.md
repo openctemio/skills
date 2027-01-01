@@ -13,7 +13,7 @@ This file is for people and coding agents who change the skills. The skills them
 | `contracts/` | The tools of OpenCTEM and of the Atlassian connector that the texts may name | `openctem-tools.json` is exported from the server, never by hand |
 | `evals/` | Test servers with invented data, trials, scores | Yes |
 | `scripts/` | Build, checks and their tests. Python 3.11, no packages | Yes |
-| `manifest.json`, `plugin.json`, `gemini-extension.json`, `.claude-plugin/`, `.agents/` | Generated | No, change `scripts/build.py` |
+| `manifest.json`, `plugin.json`, `gemini-extension.json`, `.claude-plugin/`, `.agents/`, `.github/plugin/`, `claude-code/` | Generated | No, change `scripts/build.py` |
 
 ## Before every commit
 

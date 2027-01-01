@@ -46,8 +46,8 @@ If `details_available` is false, description and evidence do not come. Tell the 
 | dast, va, easm: page, server, certificate | web and network | `get_asset`, sections overview, ports, technologies |
 | easm, va: a port | open port | `get_asset`, sections overview, ports, coverage, changes, owners |
 | sca, container | package | `get_vulnerability` once per CVE |
-| sast | code | the repository, if you have it here |
-| secret, or the reason secret_finding in `left_out` | secret | the description of the finding, at most the one reported line. The value is never sent |
+| sast | code | the repository, as `repository.md` says |
+| secret, or the reason secret_finding in `left_out` | secret | the description of the finding. The value is never sent |
 | iac, cspm, compliance | configuration | `get_asset`, sections overview, owners, changes |
 | pentest | pentest | `get_pentest_finding`. `get_finding` gives no description for it |
 | `status` fix_applied | reported fixed | `history`, `retests`, then the facts of its kind |

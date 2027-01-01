@@ -15,6 +15,7 @@ A workflow is written once, in `SKILL.md`. What differs between OpenCTEM and Jir
 The format is the open [Agent Skills specification](https://agentskills.io/specification). `scripts/validate.py` checks a stricter subset that every application we know accepts:
 
 - The folder has the name of the skill: `openctem-` and then `a-z`, `0-9` and single hyphens.
+- Claude Code puts the name of the plugin in front of the name of a skill. `scripts/build.py` makes `claude-code/` for it, with the short names. Nothing there is edited by hand.
 - The header has only `name`, `description`, `license`, `compatibility` and `metadata`.
 - The description says in the first sentence what the skill does, then "Use when ..." with words a person would say, then "Not for ..." with the neighbours it must leave alone.
 - `SKILL.md` has fewer than 500 lines and 17,500 characters. Details go to `references/*.md`, linked from `SKILL.md`, one level deep, each with the condition when to read it.

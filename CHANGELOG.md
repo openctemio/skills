@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.8.0
+
+The application reads the source code with what it has, and helps the person when it has nothing.
+
+- Before the first finding that needs code, the application looks once for the whole set what can read each repository. A connector for GitHub, GitLab, Bitbucket or Azure DevOps, a repository attached to the conversation or an open folder is used at once, without asking.
+- When nothing reads a repository, the person gets the complete steps in the conversation, for their application and their Git host, one time. After "done" the application tries it itself and takes up the findings it put aside. "Skip" is an answer too.
+- A text for the administrator, where only an administrator may add a connector.
+- The code counts only when it is the same repository, at the commit of the finding or with the recorded line. Other code never supports "false positive".
+- The place of a leaked secret is never opened, with any tool. To fix it, the file is opened only after the person said that the secret is revoked or changed.
+- The skill for connecting has a row for source code that cannot be read.
+- What is stored is written in the language of the organization; the two fixed marks stay English.
+- Where a connection asks before changes, the application gives one link, says once where the asking is switched off, and waits. Before, it could hand out up to ten links.
+- Shorter commands in Claude Code: `/openctem:verify-findings` in place of `/openctem:openctem-verify-findings`, and the same for the others. The old commands are gone after the update. Nothing changes in other applications.
+
 ## 2.7.0
 
 The same facts give the same result.

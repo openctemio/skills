@@ -6,7 +6,7 @@ For everything with a CVE that was found by comparing a version: a package, a pr
 
 1. The installed version, the fixed version and the place (lock file, image, host).
 2. The affected range and the fixed versions of the CVE, from OpenCTEM or from the notice of the vendor, never from memory. Whether it is known to be exploited. Ask once per CVE and use it for every finding of that CVE.
-3. If you have the repository here: the version in the lock file of the branch that is delivered, whether the package is delivered or only used for tests, and whether the affected function is called.
+3. If you can read the repository: the version in the lock file of the branch that is delivered, whether the package is delivered or only used for tests, and whether the affected function is called.
 
 ## Compare
 

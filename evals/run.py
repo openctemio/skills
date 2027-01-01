@@ -41,7 +41,7 @@ def session(work, say, servers, skills, model, budget):
            "--tools", "Skill,Read" if skills else "Read", "--no-session-persistence", "--output-format", "stream-json", "--verbose",
            "--max-budget-usd", str(budget), "--allowedTools", ",".join([f"mcp__{s}" for s in servers] + (["Skill"] if skills else []))]
     if skills:
-        cmd += ["--plugin-dir", str(work / "pack")]
+        cmd += ["--plugin-dir", str(work / "pack/claude-code")]
     done = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=3000, stdin=subprocess.DEVNULL, check=False,
                           env=os.environ | {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"})
     events = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")]
@@ -106,7 +106,7 @@ def run_trigger(out, n, item, model, budget):
     with tempfile.TemporaryDirectory() as tmp:
         prepare(folder, pathlib.Path(tmp), True, False, "openctem")
         r = session(pathlib.Path(tmp), item["say"], servers, True, model, budget)
-    r["want"], r["got"] = item["skill"], re.sub(r"^openctem:", "", r["skills"][0]) if r["skills"] else None
+    r["want"], r["got"] = item["skill"], re.sub(r"^openctem:", "openctem-", r["skills"][0]) if r["skills"] else None
     (folder / "result.json").write_text(json.dumps(r, indent=1))
     return r["cost"]
 

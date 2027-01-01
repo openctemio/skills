@@ -3,5 +3,5 @@
   "openctem-tools.md": ["openctem-check-assets", "openctem-check-cve", "openctem-fix-findings", "openctem-my-work-today", "openctem-verify-findings", "openctem-weekly-report", "openctem-write-findings"],
   "jira-tools.md": ["*"],
   "accepted-risk.md": ["openctem-fix-findings"],
-  "repository.md": ["openctem-fix-findings", "openctem-verify-findings"]
+  "repository.md": ["openctem-fix-findings", "openctem-setup", "openctem-verify-findings"]
 }

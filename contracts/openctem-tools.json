@@ -2648,6 +2648,7 @@
   "worst_priority",
   "worst_severity",
   "write",
+  "write_language",
   "yes",
   "your_ip"
  ]

@@ -4,7 +4,7 @@ description: Checks security findings one by one until none is left, decides wit
 license: Apache-2.0
 compatibility: Needs the MCP server of OpenCTEM 0.38.5 or later, or the Atlassian MCP connector for Jira, or both. Changes data only as the person asked - comments, labels, confirmed findings and requests for a false positive. No scripts. A test of a live system only when it is allowed for that target and the person agreed.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   openctem-min-version: "0.38.5"
   openctem-tools: "list_findings get_finding get_asset get_vulnerability get_pentest_finding my_work list_finding_transitions search_knowledge check_scope add_finding_comment update_findings propose_finding_status about_connection"
   openctem-changes: "add_finding_comment update_findings propose_finding_status"
@@ -66,7 +66,7 @@ Four rules that hold at every step:
 | Reported as fixed, whatever its kind | [references/reported-fixed.md](references/reported-fixed.md) |
 | A request that waits for approval | [references/waiting-requests.md](references/waiting-requests.md) |
 
-Code and leaked secrets need the repository: read [references/repository.md](references/repository.md) before you look for it or ask Git for it.
+**Code, infrastructure code and package files are judged in the repository.** Before the first of them read [references/repository.md](references/repository.md), and settle once for the whole set what reads each repository. A connector for that Git host, a repository attached here or an open folder: use it at once, without asking. Nothing reads it: give the person the steps of that file one time and go on with the rest. Another repository or version never supports "false positive". The place of a leaked secret is never opened.
 
 Look once for earlier results about the same thing. They are a hint, not evidence, because the asset may differ. Findings with one cause (the same package, the same line) need one investigation, but each is opened and gets its own result.
 
