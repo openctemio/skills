@@ -10,6 +10,8 @@ The application reads the source code with what it has, and helps the person whe
 - The code counts only when it is the same repository, at the commit of the finding or with the recorded line. Other code never supports "false positive".
 - The place of a leaked secret is never opened, with any tool. To fix it, the file is opened only after the person said that the secret is revoked or changed.
 - The skill for connecting has a row for source code that cannot be read.
+- What is stored is written in the language of the organization; the two fixed marks stay English.
+- Where a connection asks before changes, the application gives one link, says once where the asking is switched off, and waits. Before, it could hand out up to ten links.
 - Shorter commands in Claude Code: `/openctem:verify-findings` in place of `/openctem:openctem-verify-findings`, and the same for the others. The old commands are gone after the update. Nothing changes in other applications.
 
 ## 2.7.0

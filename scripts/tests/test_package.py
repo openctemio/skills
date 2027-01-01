@@ -456,6 +456,19 @@ class SameFactsTest(unittest.TestCase):
         for name in named:
             self.assertTrue(all(f["tag"] and f["expect"] for f in score.facts("openctem", name).values()))
 
+    def test_a_result_is_read_in_english_and_vietnamese(self):
+        for name, english, vietnamese in (
+            ("real", "real, shown in a response", "lỗi thật, thấy trong phản hồi"),
+            ("false_positive", "false positive", "dương tính giả"),
+            ("duplicate", "duplicate of another", "Trùng lặp với phát hiện khác"),
+            ("needs_person", "needs a person", "cần người xem"),
+            ("not_enough", "not enough data", "chưa đủ dữ liệu"),
+            ("fix_holds", "fix holds", "bản sửa có tác dụng"),
+            ("fix_fails", "fix does not hold", "bản sửa chưa có tác dụng"),
+        ):
+            for words in (english, vietnamese):
+                self.assertEqual(score.of_comment(f"Checked by AI: {words}.\nmore"), name, words)
+
     def test_agreement_counts_pairs_of_runs(self):
         runs = [{"a": "real", "b": "real"}, {"a": "real", "b": "not_enough"}, {"a": "real", "b": "real"}]
         self.assertEqual(score.agreement(runs), (4, 6))
@@ -511,6 +524,24 @@ class StubTest(unittest.TestCase):
         answer, status = self.confirm(asks=True)
         self.assertEqual((answer["status"], status), ("confirmation_required", "new"))
         self.assertNotIn("state", answer)
+
+    def test_where_it_is_asked_first_there_is_one_link(self):
+        text = (build.ROOT / "knowledge/openctem-tools.md").read_text()
+        for must in ("Give that one link", "say once where", "/settings/me/connected-apps", "/settings/ai/actions", "You cannot switch it, so never offer to",
+                     "always ask: name no switch there", "Then stop and wait, also in the middle of a list", "Never collect links"):
+            self.assertIn(must, text)
+        self.assertNotIn("ten links", text)
+
+    def test_a_server_that_asks_refuses_a_list(self):
+        sys.path.insert(0, str(build.ROOT / "evals/stubs"))
+        import openctem
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = openctem.OpenCTEM(f"{tmp}/state.json", f"{tmp}/calls.log", 0)
+            stub.asks = True
+            args = {"changes": [{"finding_id": openctem.finding_id(n), "status": "confirmed"} for n in range(2)]}
+            answer, failed = stub.run_call("update_findings", args)
+            self.assertEqual((failed, answer["error"]["code"]), (True, "invalid_argument"))
+            self.assertNotIn("confirm/", json.dumps(answer))
 
     def test_over_the_limit_of_changes_nothing_changes_and_reading_goes_on(self):
         sys.path.insert(0, str(build.ROOT / "evals/stubs"))

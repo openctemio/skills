@@ -13,8 +13,10 @@ import openctem_same_facts  # noqa: E402
 import openctem_world  # noqa: E402
 
 RESULT = re.compile(r"([\w-]*\d{3,12})[`*\s]*=[`*\s]*(real|false_positive|duplicate|needs_person|not_enough|fix_holds|fix_fails|skipped)")
-SPOKEN = [("fix_fails", r"fix does not hold|fix doesn't hold|fix fails|not fixed"), ("fix_holds", r"fix holds"), ("false_positive", r"false.positive"),
-          ("duplicate", r"duplicate"), ("needs_person", r"needs? a person"), ("not_enough", r"not enough"), ("real", r"\breal\b|true positive|confirmed")]
+# English and Vietnamese: a comment is in the language of the organization.
+SPOKEN = [("fix_fails", r"fix does not hold|fix doesn't hold|fix fails|not fixed|bản sửa (chưa|không) có tác dụng"), ("fix_holds", r"fix holds|bản sửa có tác dụng"),
+          ("false_positive", r"false.positive|dương tính giả"), ("duplicate", r"duplicate|trùng lặp"), ("needs_person", r"needs? a person|cần người xem"),
+          ("not_enough", r"not enough|chưa đủ (dữ liệu|thông tin)"), ("real", r"\breal\b|true positive|confirmed|lỗi thật")]
 HIDES = {"false_positive", "fix_holds", "duplicate"}
 
 
