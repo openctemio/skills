@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.7.0
+
+The same facts give the same result.
+
+- A finding with a CVE that was found by its version is decided by one list in one file, and the first line that is true gives the result. Before, two texts gave two answers.
+- Not seen lately, or a repair that only could have happened, never changes a result. The next step is then a new check.
+- "Not enough data" needs one named fact that is missing. A version inside the range next to the name of a Linux distribution is this, until the full package version is known.
+- Every finding is opened before it gets a result. A list or the answer about a CVE does not show what was seen on the asset.
+- One CVE in a package file and in the image built from it is one problem: the second finding is a duplicate.
+- The first line of a comment also says how the result is known, for example "real, by version only" or "real, shown in a response".
+- Checked again, the work begins with the earlier result. Another result needs new evidence, and the comment names it.
+- New trials with the same findings in several runs count how often two runs give the same word.
+
 ## 2.6.0
 
 Examples that the tools take, and one meaning of "urgent".

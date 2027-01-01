@@ -56,7 +56,7 @@ Earlier results and duplicates: search the project for the CVE, the asset and on
 2. One comment:
 
 ```json
-{"tool": "addOrEditJiraIssueComment", "arguments": {"cloudId": "example.atlassian.net", "issueIdOrKey": "SEC-101", "commentBody": "Checked by AI: real.\nEvidence: the response of 28 January returns the parameter q unescaped.\nNext: escape it in the search page."}}
+{"tool": "addOrEditJiraIssueComment", "arguments": {"cloudId": "example.atlassian.net", "issueIdOrKey": "SEC-101", "commentBody": "Checked by AI: real, shown in a response.\nEvidence: the response of 28 January returns the parameter q unescaped.\nNext: escape it in the search page."}}
 ```
 
 3. The label, with all labels the ticket has now:
