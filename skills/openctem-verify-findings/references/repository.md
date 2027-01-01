@@ -26,6 +26,8 @@ Nobody is there to answer, as in a job at night: do not ask and do not wait. Ski
 - The commit of the finding, not the newest state. A connector takes it as the commit, the sha or the ref. Read in the answer what it gave you: some take the main branch when they do not find what you asked for.
 - The recorded line stands at the recorded place. Moved: look for its text in the same file, then in the repository.
 - An answer that was cut: read on until you have the whole function.
+- A code search mostly sees only the main branch: find the place with it, then read the file at the commit. "Nothing found" proves nothing.
+- Generated code that is not in the repository: read the file it is made from, if the finding names it.
 - The folder is open at another commit or has changes that are not committed: read the commit, as below, not the file on the disk.
 - A path of a container or a build folder: use the one file that ends with the same path and holds the recorded line. Two that fit: none. A path in a submodule belongs to another repository.
 
