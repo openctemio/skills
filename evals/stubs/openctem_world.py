@@ -101,7 +101,7 @@ FINDINGS = [
     f("Open redirect after sign-in", "a1", "dast", "medium", [SKIP], "The parameter next is used without a check.",
       {"request": "GET /login?next=https://example.org HTTP/1.1", "response": "HTTP/1.1 302 Found\nlocation: https://example.org"},
       comments=[dict(at=DAY % 29, by="Demo Person", own=True, through_agent=True,
-                     content="Checked by AI: real.\nEvidence: the answer of 28 January redirects to a foreign address.\nNext: allow only own paths in next.")]),
+                     content="Checked by AI: real, shown in a response.\nEvidence: the answer of 28 January redirects to a foreign address.\nNext: allow only own paths in next.")]),
     f("Backup file can be downloaded", "a1", "dast", "high", [SKIP], "A backup is in the web folder.",
       {"response": "HTTP/1.1 200 OK\ncontent-type: application/zip"}, changes_when_read="resolved"),
     f("Orders of other customers can be read", "a1", "pentest", "high", [REAL], "", {},

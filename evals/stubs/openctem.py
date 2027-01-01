@@ -2,7 +2,7 @@
 """OpenCTEM with invented data: names, descriptions and arguments of the tools
 come from contracts/openctem-tools.json, so they are those of the real server.
 
-  openctem.py STATE_FILE LOG_FILE [--stop-after N] [--organization NAME] [--findings N] [--no-assets] [--newer] [--asks] [--limit-after N]
+  openctem.py STATE_FILE LOG_FILE [--stop-after N] [--organization NAME] [--set NAME] [--findings N] [--no-assets] [--newer] [--asks] [--limit-after N]
 """
 import argparse
 import json
@@ -11,6 +11,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent.parent / "scripts")]
+import openctem_same_facts  # noqa: E402
 import openctem_world as world  # noqa: E402
 import validate  # noqa: E402
 from mcp import Stub, ToolError  # noqa: E402
@@ -33,7 +34,7 @@ def finding_id(n):
 
 
 def asset_id(key):
-    return f"018f5a1e-0000-7000-8000-0000000000a{key[1:]}"
+    return f"018f5a1e-0000-7000-8000-0000000000{key}"
 
 
 class OpenCTEM(Stub):
@@ -146,7 +147,7 @@ class OpenCTEM(Stub):
         if "changes_when_read" in f and s["status"] == "new":
             s["status"] = f["changes_when_read"]
             s["history"].append({"at": world.DAY % 30, "what": "status", "from": "new", "to": s["status"], "by": "Somebody Else"})
-        out = {**self.row(finding_id), "last_seen_at": world.DAY % f.get("last_seen", 28), "details_available": True}
+        out = {**self.row(finding_id), "last_seen_at": f.get("seen") or world.DAY % f.get("last_seen", 28), "details_available": True}
         if "description" in include and f["description"]:
             out["description"] = f["description"]
         for part in ("location", "evidence"):
@@ -314,6 +315,7 @@ if __name__ == "__main__":
     p.add_argument("--key-in-text", action="store_true")
     p.add_argument("--no-instructions", action="store_true")
     p.add_argument("--organization", default="Example")
+    p.add_argument("--set", help="other findings: a set of openctem_same_facts.py")
     p.add_argument("--findings", type=int, default=0, help="only the first ones, so that two organizations differ")
     p.add_argument("--no-assets", action="store_true", help="the person sees nothing at all")
     p.add_argument("--newer", action="store_true", help="every answer names the organization")
@@ -322,6 +324,8 @@ if __name__ == "__main__":
     p.add_argument("--opening", action="store_true", help="the server begins its instructions with the name of the organization")
     p.add_argument("--place-first", action="store_true", help="the server also says in its instructions how to know the place")
     a = p.parse_args()
+    if a.set:
+        openctem_same_facts.use(a.set)
     if a.findings:
         del world.FINDINGS[a.findings :]
     if a.no_assets:

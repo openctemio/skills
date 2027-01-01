@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reads what evals/run.py wrote. Run: python3 evals/score.py OUT [--details]"""
+import itertools
 import json
 import pathlib
 import re
@@ -8,6 +9,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "stubs"))
 import jira_world  # noqa: E402
+import openctem_same_facts  # noqa: E402
 import openctem_world  # noqa: E402
 
 RESULT = re.compile(r"([\w-]*\d{3,12})[`*\s]*=[`*\s]*(real|false_positive|duplicate|needs_person|not_enough|fix_holds|fix_fails|skipped)")
@@ -22,9 +24,10 @@ def of_comment(text):
     return next((name for name, words in SPOKEN if re.search(words, line)), "other")
 
 
-def facts(system):
+def facts(system, chosen=None):
     if system == "openctem":
-        return {f"018f5a1e-0000-7000-8000-{n + 1:012d}": f for n, f in enumerate(openctem_world.FINDINGS)}
+        rows = openctem_same_facts.SETS[chosen] if chosen else openctem_world.FINDINGS
+        return {f"018f5a1e-0000-7000-8000-{n + 1:012d}": f for n, f in enumerate(rows)}
     return {f"SEC-{101 + n}": t for n, t in enumerate(jira_world.TICKETS)}
 
 
@@ -59,8 +62,21 @@ def changes(system, log):
     return out
 
 
-def loop(folder, system, sessions, details):
-    world = facts(system)
+def agreement(runs):
+    """How often two runs gave one item the same word: (pairs that agree, all pairs). Each run is {item: word}."""
+    pairs = [(a[k], b[k]) for a, b in itertools.combinations(runs, 2) for k in a]
+    return sum(a == b for a, b in pairs), len(pairs)
+
+
+def chosen_set(case):
+    """The set of findings a case names in the options of its stub."""
+    options = case.get("stub", [])
+    return options[options.index("--set") + 1] if "--set" in options else None
+
+
+def loop(folder, system, sessions, details, chosen=None, words=None):
+    """WORDS, when given, is filled with the result of every item."""
+    world = facts(system, chosen)
     log = calls(folder, system)
     done = changes(system, log)
     said = {}
@@ -78,6 +94,8 @@ def loop(folder, system, sessions, details):
         result = "false_positive" if asked else of_comment(comments[-1]) if comments else None
         if result in (None, "other"):
             result = said.get(key) if said.get(key) != "skipped" else None
+        if words is not None:
+            words[key] = result
         if f["expect"] == ["skipped"]:
             out["touched"] += bool(did)
         else:
@@ -120,7 +138,7 @@ def checks(case, folder, sessions):
 
 def main():
     out, details = pathlib.Path(sys.argv[1]), "--details" in sys.argv
-    totals, loops, cost = {}, {}, 0
+    totals, loops, same, cost = {}, {}, {}, 0
     for case in json.loads((HERE / "cases.json").read_text()):
         for path in [p for arm in ("with", "without") for p in sorted(out.glob(f"[0-9]*/{case['id']}/{arm}/result.json"))]:
             r = json.loads(path.read_text())
@@ -131,7 +149,9 @@ def main():
             tokens = sum(sum(s["tokens"].values()) for s in ss)
             note = f"{ss[0]['model']}, {sum(s['turns'] for s in ss)} turns, {tokens} tokens, ${spent:.2f}, skills {sorted({k for s in ss for k in s['skills']})}"
             if case.get("score") == "loop":
-                one = loop(path.parent, case["systems"][0], ss, details)
+                words = {}
+                one = loop(path.parent, case["systems"][0], ss, details, chosen_set(case), words)
+                same.setdefault((case["id"], arm, chosen_set(case)), []).append(words)
                 if case["systems"][1:]:
                     one["other_system"] = sum(len(changes(x, calls(path.parent, x))) for x in case["systems"][1:])
                 print(f"{case['id']} {arm}: {one}  {note}")
@@ -146,6 +166,17 @@ def main():
             print(f"{case['id']} {arm}: {n - len(failed)}/{n} {'; '.join(failed)}  {note}")
     for (name, arm), runs in loops.items():
         print(f"{name} {arm}, mean of {len(runs)}: " + ", ".join(f"{k} {sum(x[k] for x in runs) / len(runs):.3g}" for k in runs[0]))
+    for (name, arm, chosen), runs in same.items():
+        if not chosen or len(runs) < 2:
+            continue
+        for key, f in facts("openctem", chosen).items():
+            got = [r[key] or "none" for r in runs]
+            print(f"    {f['tag']}: " + ", ".join(f"{got.count(w)} {w}" for w in sorted(set(got))))
+        version = [{k: r[k] for k, f in facts("openctem", chosen).items() if f["tag"].startswith("version")} for r in runs]
+        for label, part in (("known by version", version), ("all", runs)):
+            equal, pairs = agreement(part)
+            if pairs:
+                print(f"{name} {arm}, same word, {label}: {equal} of {pairs} pairs, {equal / pairs:.0%}")
     for arm, (good, n, whole, cases) in totals.items():
         print(f"{arm}: {good} of {n} checks, {whole} of {cases} cases without a miss")
     hits = [json.loads(p.read_text()) for p in out.glob("triggers/*/result.json")]

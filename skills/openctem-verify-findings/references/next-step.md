@@ -7,6 +7,8 @@ Read once, with the first result. "At once" means without a question, inside wha
 | Result, and what is true | Next step | |
 |---|---|---|
 | Real | Comment, set to confirmed | at once |
+| Real, but not seen lately | The result stays. Name the date. Offer a new check before the work starts | propose |
+| An earlier AI result decided the opposite on the same facts | Comment with both and what differs. A person decides | at once |
 | Real, no right to confirm | Comment. Name who can confirm | at once |
 | Real, in a task or a ticket already | Point to it. Make no second one | at once |
 | Real, nobody has it | Collect: one question at the end | propose |

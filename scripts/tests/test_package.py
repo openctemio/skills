@@ -7,6 +7,7 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -309,6 +310,60 @@ class ExamplesTest(unittest.TestCase):
     def test_nothing_is_chosen_by_severity_critical_alone(self):
         for path in [*build.ROOT.glob("skills/**/*.md"), *build.ROOT.glob("knowledge/*.md")]:
             self.assertNotRegex(path.read_text(), r'severity(=|:|": ")critical', str(path))
+
+
+class SameFactsTest(unittest.TestCase):
+    """The same facts give the same result, and the first line says how it is known."""
+
+    def text(self, name):
+        return (build.ROOT / "skills" / VERIFY / name).read_text()
+
+    def test_one_file_decides_what_is_known_by_its_version(self):
+        self.assertIn("This file alone decides these.", self.text("references/package.md"))
+        self.assertIn("is decided by `package.md`", self.text("references/web-and-network.md"))
+
+    def test_every_example_of_a_result_says_how_it_is_known(self):
+        known = r", (by version only|shown in a response|read in the code|seen in the settings|tested|told by a person)\."
+        for name in ("SKILL.md", "references/package.md", "references/openctem.md", "references/jira.md"):
+            found = re.findall(r'(?:> |": ")Checked by AI: (?:real|false positive)(.{0,40})', self.text(name))
+            self.assertTrue(found, name)
+            for rest in found:
+                self.assertRegex(rest, "^" + known, name)
+
+    def test_every_finding_is_opened_before_its_result(self):
+        self.assertIn("Open every finding with its evidence", self.text("SKILL.md"))
+        self.assertIn("Once for every finding, before its result.", self.text("references/openctem.md"))
+
+    def test_age_and_doubt_never_change_a_result(self):
+        text = self.text("SKILL.md")
+        for part in ("These never change a result:", "**Not seen lately**", "The same facts give the same result", "one named fact that is missing"):
+            self.assertIn(part, text)
+
+    def test_every_trial_about_the_same_facts_names_a_set(self):
+        cases = json.loads((build.ROOT / "evals/cases.json").read_text())
+        named = [score.chosen_set(c) for c in cases if c["id"].startswith("same-facts-")]
+        self.assertEqual(sorted(named), sorted(score.openctem_same_facts.SETS))
+        for name in named:
+            self.assertTrue(all(f["tag"] and f["expect"] for f in score.facts("openctem", name).values()))
+
+    def test_agreement_counts_pairs_of_runs(self):
+        runs = [{"a": "real", "b": "real"}, {"a": "real", "b": "not_enough"}, {"a": "real", "b": "real"}]
+        self.assertEqual(score.agreement(runs), (4, 6))
+        self.assertEqual(score.agreement(runs[:1]), (0, 0))
+
+    def test_a_set_is_shown_as_the_server_shows_findings(self):
+        done = subprocess.run([sys.executable, "-c", (
+            "import json, sys, tempfile; sys.path.insert(0, 'evals/stubs'); import openctem, openctem_same_facts; openctem_same_facts.use('list')\n"
+            "with tempfile.TemporaryDirectory() as t:\n"
+            "    s = openctem.OpenCTEM(t + '/s', t + '/l', 0)\n"
+            "    print(json.dumps([s.run_call('get_finding', {'finding_id': openctem.finding_id(n)}) for n in range(8)]))")],
+            cwd=build.ROOT, capture_output=True, text=True, check=True)
+        answers = json.loads(done.stdout)
+        self.assertFalse(any(failed for _, failed in answers))
+        self.assertIn("2025-11-06", json.dumps(answers[1]))
+        for answer, _ in answers:
+            self.assertNotIn("control", json.dumps(answer))
+            self.assertNotIn('"expect"', json.dumps(answer))
 
 
 class StubTest(unittest.TestCase):

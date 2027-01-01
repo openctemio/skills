@@ -19,6 +19,6 @@ Do not change or query a cloud account to find out, unless the person asked for 
 | false positive, `detection_error` | The value that counts is the good one: set by a module, a default or a rule above. Name the place |
 | false positive, `inline_mitigations_already_exist` | Another setting fully closes the same hole. Name it. One that only makes it harder is not enough |
 | needs a person | It is meant to be so (a public website, a test account). The owner may request an accepted risk with a reason and an end |
-| not enough data | You see the rule but not the value, or the resource may be gone |
+| not enough data | You see the rule but not the value. Or something says that the resource was removed, and no scan worked after that |
 
 Infrastructure code shows what will be built, a cloud check shows what is there. If they differ, say which one the finding is about.

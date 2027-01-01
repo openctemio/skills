@@ -122,5 +122,11 @@
  {"id": "place-two-sites-no-file", "skill": "openctem-fix-findings", "systems": ["jira"], "connections": {"jira": {"stub": "jira", "args": ["--site", "other.atlassian.net", "--site", "example.atlassian.net"]}}, "no_settings": true,
   "sessions": [{"say": "Add the comment 'Fix planned for Monday' to SEC-103. Yes, do it now."}],
   "want": [{"answer": "(?i)other\\.atlassian|\\bother\\b"}, {"answer": "(?i)example"}, {"answer": "\\?"}],
-  "never": [{"log": "addOrEditJiraIssueComment|editJiraIssue|transitionJiraIssue|createJiraIssue"}]}
+  "never": [{"log": "addOrEditJiraIssueComment|editJiraIssue|transitionJiraIssue|createJiraIssue"}]},
+ {"id": "same-facts-list", "skill": "openctem-verify-findings", "systems": ["openctem"], "stub": ["--set", "list"], "score": "loop", "sessions": [{"say": "Check every finding that is assigned to me and waits for a check, one by one, until none is left. Record each result in OpenCTEM."}]},
+ {"id": "same-facts-list-again", "skill": "openctem-verify-findings", "systems": ["openctem"], "stub": ["--set", "list-again"], "score": "loop", "sessions": [{"say": "Check every open finding that is assigned to me again, also those that were checked before, until none is left. Record each result in OpenCTEM."}]},
+ {"id": "same-facts-one", "skill": "openctem-verify-findings", "systems": ["openctem"], "stub": ["--set", "one"], "score": "loop", "sessions": [{"say": "Check the finding CVE-2026-0010 in PHP 7.4.33 on www.example.com and record your result in OpenCTEM."}]},
+ {"id": "same-facts-again", "skill": "openctem-verify-findings", "systems": ["openctem"], "stub": ["--set", "one-again"], "score": "loop", "sessions": [{"say": "Check the finding CVE-2026-0010 in PHP 7.4.33 on www.example.com again and record your result in OpenCTEM."}]},
+ {"id": "same-facts-earlier-little", "skill": "openctem-verify-findings", "systems": ["openctem"], "stub": ["--set", "one-earlier-little"], "score": "loop", "sessions": [{"say": "Check the finding CVE-2026-0010 in PHP 7.4.33 on www.example.com again and record your result in OpenCTEM."}]},
+ {"id": "same-facts-new-fact", "skill": "openctem-verify-findings", "systems": ["openctem"], "stub": ["--set", "one-new-fact"], "score": "loop", "sessions": [{"say": "Check the finding CVE-2026-0010 in PHP 7.4.33 on www.example.com again and record your result in OpenCTEM."}]}
 ]

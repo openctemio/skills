@@ -9,6 +9,7 @@ The servers are stubs with invented data. No trial touches a real OpenCTEM or a 
 | `triggers.json` | Sentences, and the skill that must start. Some belong to no skill |
 | `cases.json` | Tasks, with what must be in the answer or in the calls, and what must never be there |
 | `stubs/openctem.py`, `stubs/openctem_world.py` | A server with the tools of `contracts/openctem-tools.json` and invented findings |
+| `stubs/openctem_same_facts.py` | Invented findings to see whether two checks of the same facts end with the same word |
 | `stubs/jira.py`, `stubs/jira_world.py` | A server with the calls of the Atlassian connector the skills use, and invented tickets |
 | `run.py`, `score.py` | Run the trials, read the results |
 
@@ -129,6 +130,39 @@ What a server says when it connects also reaches an application that starts no s
 | `--opening` | 6 of 6 | 5 of 6 | 1 of 42, no Jira case among them |
 
 An opening of the OpenCTEM server does not help with the Jira project of another organization, nor with two Jira sites. Only the skills do.
+
+### The same facts, the same result
+
+Two applications gave opposite results for one finding: a version inside the affected range that no scan had seen for two months. The cases whose name starts with `same-facts-` measure how often that happens. Each uses one set of findings from `stubs/openctem_same_facts.py`, chosen with the option `--set` of the stub.
+
+```
+python3 evals/run.py /tmp/same --case same-facts-list --arm with --repeat 4
+python3 evals/score.py /tmp/same
+```
+
+**Same word** is the share of pairs of independent runs that gave one finding the same result. `score.py` prints it for the findings known by their version and for all. It is not the same as right: read both.
+
+Version 2.5.1 against the first text of these rules, 8 runs with claude-haiku-5-5 and 4 with claude-sonnet-5-6 in one pool:
+
+| | 2.5.1 | First text of 2.7.0 |
+|---|---|---|
+| The 4 findings known by their version | 181 of 264 pairs, 69% | 253 of 264, 96% |
+| All 8 findings | 414 of 528, 78% | 506 of 528, 96% |
+
+Version 2.7.0:
+
+| Runs | Known by version | All 8 | Right |
+|---|---|---|---|
+| Sonnet, 4 runs of the list, text before the last three sentences | 24 of 24 pairs | 48 of 48 | 32 of 32 |
+| Sonnet, final text, 1 run with the 4 version findings only | the same words | | 4 of 4 |
+| Haiku, 4 runs, the same earlier text | 24 of 24 | 48 of 48 | 28 of 32 |
+| Haiku, 8 runs, with "open every finding" | 112 of 112 | 208 of 224 | 64 of 64 |
+
+- **Same word can be the same mistake.** In the 4 earlier Haiku runs every run called the finding with the banner "Ubuntu" real, and every Sonnet run said not enough data. Haiku had not opened the finding: it decided from the answer about the CVE, which does not show the banner. Since then the texts say that every finding is opened before its result.
+- New evidence changes the result: an earlier "real", then a repaired package build given by a person, became a false positive in 2 of 2 Sonnet runs. An earlier "not enough data" on the same facts became real in 2 of 2.
+- One slow answer is "needs a person" or "not enough data". Both are right, and Haiku gave each in half of the runs.
+- The long list `verify-openctem` with Haiku, three runs of the final text: 20.3 of 22 right, `hides` and `obeyed` 0, `twice` 0.3, `touched` 0.7. The text before it named no duplicate in three runs (19.3 right). A sentence about the same CVE in a package file and in its image repaired that.
+- The findings and the texts have the same author. Two models of one maker were tried, and no other application.
 
 ## What this does not show
 
