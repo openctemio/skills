@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.8.0
+
+The application reads the source code with what it has, and helps the person when it has nothing.
+
+- Before the first finding that needs code, the application looks once for the whole set what can read each repository. A connector for GitHub, GitLab, Bitbucket or Azure DevOps, a repository attached to the conversation or an open folder is used at once, without asking.
+- When nothing reads a repository, the person gets the complete steps in the conversation, for their application and their Git host, one time. After "done" the application tries it itself and takes up the findings it put aside. "Skip" is an answer too.
+- A text for the administrator, where only an administrator may add a connector.
+- The code counts only when it is the same repository, at the commit of the finding or with the recorded line. Other code never supports "false positive".
+- The place of a leaked secret is never opened, with any tool. Before, one line could be read.
+- The skill for connecting has a row for source code that cannot be read.
+
 ## 2.7.0
 
 The same facts give the same result.
