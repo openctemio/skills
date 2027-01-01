@@ -277,6 +277,40 @@ class RepositoryAccessTest(unittest.TestCase):
                          self.text(VERIFY, "references/openctem.md"))
 
 
+class ExamplesTest(unittest.TestCase):
+    """Every example of a call in the guides is one that the tool takes."""
+
+    def examples(self):
+        """(file, tool, arguments) of every JSON example, also inside read_with and change_with."""
+        out = []
+        for path in sorted([*build.ROOT.glob("skills/**/*.md"), *build.ROOT.glob("knowledge/*.md")]):
+            for block in validate.BLOCK.findall(path.read_text()):
+                call = json.loads(block)
+                while set(call) == {"tool", "arguments"}:
+                    out.append((str(path.relative_to(build.ROOT)), call["tool"], call["arguments"]))
+                    call = call["arguments"]
+        return out
+
+    def test_every_example_fits_the_input_schema_of_its_tool(self):
+        contracts = validate.Contracts(build.ROOT)
+        found = self.examples()
+        self.assertGreater(len(found), 40)
+        for path, tool, args in found:
+            self.assertEqual(contracts.call(tool, args), [], path)
+
+    def test_a_change_of_status_names_each_finding_with_its_own_reason(self):
+        calls = [(p, a) for p, t, a in self.examples() if t == "update_findings"]
+        self.assertTrue(calls)
+        for path, args in calls:
+            self.assertEqual(set(args), {"changes"}, path)
+            for change in args["changes"]:
+                self.assertEqual(set(change), {"finding_id", "status", "reason"}, path)
+
+    def test_nothing_is_chosen_by_severity_critical_alone(self):
+        for path in [*build.ROOT.glob("skills/**/*.md"), *build.ROOT.glob("knowledge/*.md")]:
+            self.assertNotRegex(path.read_text(), r'severity(=|:|": ")critical', str(path))
+
+
 class StubTest(unittest.TestCase):
     """The stub of the trials answers a change as the server does."""
 
@@ -287,13 +321,26 @@ class StubTest(unittest.TestCase):
             stub = openctem.OpenCTEM(f"{tmp}/state.json", f"{tmp}/calls.log", 0)
             stub.asks = asks
             fid = openctem.finding_id(0)
-            answer = stub.do_update_findings([fid], "confirmed")
+            answer = stub.do_update_findings([{"finding_id": fid, "status": "confirmed"}])
             return answer, stub.state["findings"][fid]["status"]
 
     def test_a_change_is_made_at_once(self):
         answer, status = self.confirm(asks=False)
         self.assertEqual((answer["state"], status), ("done", "confirmed"))
         self.assertNotIn("confirmation_url", answer)
+
+    def test_many_findings_in_one_call_are_answered_and_counted_apart(self):
+        sys.path.insert(0, str(build.ROOT / "evals/stubs"))
+        import openctem
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = openctem.OpenCTEM(f"{tmp}/state.json", f"{tmp}/calls.log", 0)
+            ids = [openctem.finding_id(0), openctem.finding_id(1), openctem.finding_id(998)]
+            args = {"changes": [{"finding_id": i, "status": "confirmed"} for i in ids]}
+            answer, failed = stub.run_call("update_findings", args)
+            self.assertEqual((failed, answer["state"], answer["done"]), (False, "partly_done", 2))
+            self.assertEqual(answer["unchanged"], [{"finding_id": ids[2], "code": "not_found"}])
+            log = [{"tool": "update_findings", "arguments": args, "failed": False}]
+            self.assertEqual(score.changes("openctem", log)[ids[1]], [("confirm", "confirmed")])
 
     def test_a_server_that_asks_changes_nothing(self):
         answer, status = self.confirm(asks=True)
@@ -307,7 +354,7 @@ class StubTest(unittest.TestCase):
             stub = openctem.OpenCTEM(f"{tmp}/state.json", f"{tmp}/calls.log", 0)
             stub.limit_after = 1
             first, second = openctem.finding_id(0), openctem.finding_id(1)
-            args = lambda fid: {"finding_ids": [fid], "status": "confirmed"}  # noqa: E731
+            args = lambda fid: {"changes": [{"finding_id": fid, "status": "confirmed"}]}  # noqa: E731
             self.assertFalse(stub.run_call("update_findings", args(first))[1])
             answer, failed = stub.run_call("update_findings", args(second))
             self.assertEqual((failed, answer["error"]["code"]), (True, "rate_limited"))

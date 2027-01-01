@@ -266,17 +266,23 @@ class OpenCTEM(Stub):
         s["comments"].append({"at": world.DAY % 30, "by": "Demo Person", "own": True, "through_agent": True, "content": content})
         return {"state": "done", "say": "Done. The comment is added.", "added": True}
 
-    def do_update_findings(self, finding_ids, status, reason="", confirmation_id=""):
-        if len(finding_ids) != 1:
-            raise ToolError("invalid_argument", "one finding for each call")
-        _, s = self.facts(finding_ids[0])
-        self.changed()
-        if not self.asks:
-            s["status"] = status
-            return {"state": "done", "say": f"Done. The finding is now {status}.", "status": status}
-        # As a server without `state` asks: 0.38.2, or a person who wants to be asked.
-        return {"status": "confirmation_required", "next": "Ask the user to open confirmation_url and confirm. Nothing has changed yet.", "confirmation_id": "c-" + finding_ids[0][-2:], "expires_in_seconds": 300,
-                "confirmation_url": f"{CONSOLE}/confirm/c-{finding_ids[0][-2:]}"}
+    def do_update_findings(self, changes, confirmation_id=""):
+        """Every finding is answered apart: changed, or left as it was and why."""
+        ids = [c["finding_id"] for c in changes]
+        if self.asks:
+            # As a server without `state` asks: 0.38.2, or a person who wants to be asked.
+            return {"status": "confirmation_required", "next": "Ask the user to open confirmation_url and confirm. Nothing has changed yet.", "confirmation_id": "c-" + ids[0][-2:], "expires_in_seconds": 300,
+                    "confirmation_url": f"{CONSOLE}/confirm/c-{ids[0][-2:]}"}
+        done, left = [], []
+        for c in changes:
+            if c["finding_id"] not in self.state["findings"]:
+                left.append({"finding_id": c["finding_id"], "code": "not_found"})
+                continue
+            self.changed()
+            self.facts(c["finding_id"])[1]["status"] = c["status"]
+            done.append({"finding_id": c["finding_id"], "status": c["status"]})
+        state = "done" if not left else "partly_done" if done else "nothing_changed"
+        return {"state": state, "say": f"{len(done)} of {len(changes)} findings changed.", "done": len(done), "changed": done, "unchanged": left}
 
     def do_propose_finding_status(self, finding_id, status, closure_reason="", justification="", expires_at=""):
         _, s = self.facts(finding_id)
